@@ -1,0 +1,655 @@
+{
+  "labels": {
+    "def:affinemap": [
+      "4",
+      "13",
+      "section*.53"
+    ],
+    "def:allocation": [
+      "4",
+      "12",
+      "section*.48"
+    ],
+    "def:awaydistance": [
+      "4",
+      "12",
+      "section*.45"
+    ],
+    "def:balance": [
+      "5",
+      "15",
+      "section*.59"
+    ],
+    "def:ballcomparison": [
+      "6",
+      "18",
+      "section*.79"
+    ],
+    "def:balls": [
+      "1",
+      "2",
+      "section*.3"
+    ],
+    "def:basisfactor": [
+      "4",
+      "11",
+      "section*.44"
+    ],
+    "def:bins": [
+      "6",
+      "16",
+      "section*.67"
+    ],
+    "def:boundaryexponent": [
+      "6",
+      "16",
+      "section*.64"
+    ],
+    "def:coefficients": [
+      "4",
+      "9",
+      "section*.32"
+    ],
+    "def:collarcoordinate": [
+      "4",
+      "13",
+      "section*.50"
+    ],
+    "def:collardata": [
+      "4",
+      "13",
+      "section*.51"
+    ],
+    "def:componentindex": [
+      "6",
+      "20",
+      "section*.83"
+    ],
+    "def:constants": [
+      "1",
+      "2",
+      "section*.2"
+    ],
+    "def:conventions": [
+      "1",
+      "1",
+      "section*.1"
+    ],
+    "def:convex": [
+      "2",
+      "5",
+      "section*.14"
+    ],
+    "def:convolutionmeasures": [
+      "3",
+      "7",
+      "section*.25"
+    ],
+    "def:curve": [
+      "4.2",
+      "9",
+      "section*.35"
+    ],
+    "def:degenerate": [
+      "7",
+      "21",
+      "section*.84"
+    ],
+    "def:degeneratemultipliers": [
+      "7",
+      "21",
+      "section*.85"
+    ],
+    "def:derivativecomponents": [
+      "4",
+      "9",
+      "section*.34"
+    ],
+    "def:determinant": [
+      "3",
+      "8",
+      "section*.29"
+    ],
+    "def:difference": [
+      "6",
+      "17",
+      "section*.68"
+    ],
+    "def:domination": [
+      "3",
+      "7",
+      "section*.26"
+    ],
+    "def:dyadiccenters": [
+      "6",
+      "18",
+      "section*.75"
+    ],
+    "def:dyadicgrid": [
+      "6",
+      "18",
+      "section*.74"
+    ],
+    "def:dyadicscale": [
+      "4.2",
+      "9",
+      "section*.36"
+    ],
+    "def:energy": [
+      "2",
+      "5",
+      "section*.12"
+    ],
+    "def:fourier": [
+      "1",
+      "4",
+      "section*.9"
+    ],
+    "def:frequency": [
+      "5",
+      "14",
+      "section*.55"
+    ],
+    "def:gaussian": [
+      "2",
+      "5",
+      "section*.17"
+    ],
+    "def:graph": [
+      "1",
+      "4",
+      "section*.10"
+    ],
+    "def:grid": [
+      "6",
+      "16",
+      "section*.65"
+    ],
+    "def:gridcenters": [
+      "6",
+      "16",
+      "section*.66"
+    ],
+    "def:gridremainder": [
+      "6",
+      "17",
+      "section*.72"
+    ],
+    "def:integral": [
+      "1",
+      "2",
+      "section*.5"
+    ],
+    "def:interpolation": [
+      "4",
+      "12",
+      "section*.49"
+    ],
+    "def:inversetranspose": [
+      "5",
+      "14",
+      "section*.58"
+    ],
+    "def:lifts": [
+      "4",
+      "9",
+      "section*.31"
+    ],
+    "def:localcoordinates": [
+      "4",
+      "10",
+      "section*.42"
+    ],
+    "def:localfactor": [
+      "4",
+      "11",
+      "section*.43"
+    ],
+    "def:localgraph": [
+      "4",
+      "12",
+      "section*.47"
+    ],
+    "def:logderivative": [
+      "4",
+      "10",
+      "section*.41"
+    ],
+    "def:marginaldenominator": [
+      "6",
+      "18",
+      "section*.76"
+    ],
+    "def:matrixpower": [
+      "3",
+      "8",
+      "section*.30"
+    ],
+    "def:mixture": [
+      "6",
+      "19",
+      "section*.82"
+    ],
+    "def:nearmass": [
+      "2",
+      "5",
+      "section*.15"
+    ],
+    "def:normalization": [
+      "4",
+      "10",
+      "section*.40"
+    ],
+    "def:normtail": [
+      "3",
+      "8",
+      "section*.28"
+    ],
+    "def:optimization": [
+      "5",
+      "15",
+      "section*.60"
+    ],
+    "def:packedgraph": [
+      "4",
+      "13",
+      "section*.52"
+    ],
+    "def:pairdata": [
+      "3.1",
+      "6",
+      "section*.18"
+    ],
+    "def:pairintegral": [
+      "3",
+      "6",
+      "section*.21"
+    ],
+    "def:pairloss": [
+      "3.1",
+      "6",
+      "section*.20"
+    ],
+    "def:pairmatrix": [
+      "3.1",
+      "6",
+      "section*.19"
+    ],
+    "def:partials": [
+      "6",
+      "18",
+      "section*.80"
+    ],
+    "def:phase": [
+      "1",
+      "2",
+      "section*.4"
+    ],
+    "def:phaseone": [
+      "3",
+      "6",
+      "section*.22"
+    ],
+    "def:phasetwo": [
+      "3",
+      "7",
+      "section*.24"
+    ],
+    "def:pieceaffine": [
+      "4.2",
+      "9",
+      "section*.37"
+    ],
+    "def:polynomial": [
+      "6",
+      "16",
+      "section*.62"
+    ],
+    "def:primitives": [
+      "4",
+      "9",
+      "section*.33"
+    ],
+    "def:productmeasure": [
+      "3",
+      "6",
+      "section*.23"
+    ],
+    "def:projection": [
+      "2",
+      "4",
+      "section*.11"
+    ],
+    "def:push": [
+      "4.3",
+      "13",
+      "section*.54"
+    ],
+    "def:quantitative": [
+      "5",
+      "15",
+      "section*.61"
+    ],
+    "def:reproduction": [
+      "3",
+      "8",
+      "section*.27"
+    ],
+    "def:retained": [
+      "6",
+      "17",
+      "section*.69"
+    ],
+    "def:retainedclass": [
+      "6",
+      "17",
+      "section*.70"
+    ],
+    "def:secondgrid": [
+      "6",
+      "17",
+      "section*.71"
+    ],
+    "def:selectedmaps": [
+      "5",
+      "14",
+      "section*.57"
+    ],
+    "def:separation": [
+      "2",
+      "5",
+      "section*.16"
+    ],
+    "def:subdivision": [
+      "4",
+      "10",
+      "section*.38"
+    ],
+    "def:subdivisionexponent": [
+      "4",
+      "10",
+      "section*.39"
+    ],
+    "def:sumparameter": [
+      "2",
+      "5",
+      "section*.13"
+    ],
+    "def:thickening": [
+      "6",
+      "18",
+      "section*.78"
+    ],
+    "def:transformedcoordinates": [
+      "5",
+      "14",
+      "section*.56"
+    ],
+    "eq:moment": [
+      "1.2",
+      "4",
+      "equation.1.2"
+    ],
+    "par:av": [
+      "1.1",
+      "2",
+      "section*.6"
+    ],
+    "par:ord": [
+      "1",
+      "2",
+      "section*.7"
+    ],
+    "sec:curves": [
+      "4",
+      "9",
+      "section.4"
+    ],
+    "sec:decay": [
+      "5",
+      "14",
+      "section.5"
+    ],
+    "sec:dependence": [
+      "7",
+      "20",
+      "section.7"
+    ],
+    "sec:fourth": [
+      "2",
+      "4",
+      "section.2"
+    ],
+    "sec:intro": [
+      "1",
+      "1",
+      "section.1"
+    ],
+    "sec:obstruction": [
+      "6",
+      "16",
+      "section.6"
+    ],
+    "sec:pairing": [
+      "3",
+      "6",
+      "section.3"
+    ]
+  },
+  "pdf": "7695ebd876cd11e6b9b6e72c51fd7fa440e305a910ce3cd66b3fee6fce740e1f",
+  "review": {
+    "items": {
+      "70:D_0^{-1}": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 0
+      },
+      "70:D_0^{1-j}": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 0
+      },
+      "70:D_0^{2-j}": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 0
+      },
+      "70:K_1^{m_1}": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 0
+      },
+      "70:K_2^{m_2}": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 0
+      },
+      "70:L^{t_0/s}": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 0
+      },
+      "70:M^2": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 0
+      },
+      "70:N^2": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 0
+      },
+      "70:R^s": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 0
+      },
+      "70:R^v": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 0
+      },
+      "70:R^{-1}": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 0
+      },
+      "70:R^{-\\eta}": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 0
+      },
+      "70:R^{1-v}": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 0
+      },
+      "70:R^{t_0}": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 0
+      },
+      "70:S^{-N}": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 0
+      },
+      "70:\\delta^2": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 0
+      },
+      "70:\\delta^4": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 0
+      },
+      "70:\\delta^5": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 0
+      },
+      "70:\\delta^6": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 0
+      },
+      "70:\\delta^7": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 0
+      },
+      "70:\\delta^8": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 0
+      },
+      "70:\\delta^B": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 0
+      },
+      "70:\\delta^s": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 0
+      },
+      "70:\\delta^t": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 0
+      },
+      "70:\\delta^{-10}": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 0
+      },
+      "70:\\delta^{-1}": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 0
+      },
+      "70:\\delta^{-5}": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 0
+      },
+      "70:\\delta^{-B-1}": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 0
+      },
+      "70:\\theta^2": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 0
+      },
+      "70:\\theta^3": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 0
+      },
+      "70:\\varepsilon": {
+        "reason": "A bound variable or second value used locally, introduced in the same sentence",
+        "row": 0
+      },
+      "70:\\widehatF": {
+        "reason": "Listed in this row, written with another index letter or an index value",
+        "row": 45
+      },
+      "70:\\widehat{\\sigma_i}^{m_i}": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 0
+      },
+      "70:i^2": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 0
+      },
+      "70:j^2": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 0
+      },
+      "70:k^2": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 0
+      },
+      "70:m^2": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 0
+      },
+      "70:q_n^2": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 0
+      },
+      "70:r^s": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 0
+      },
+      "70:target-row-107@def:degenerate": {
+        "reason": "The symbol is the one listed in this row",
+        "row": 107
+      },
+      "70:target-row-112@eq:moment": {
+        "reason": "The symbol is the one listed in this row",
+        "row": 112
+      },
+      "70:target-row-34@def:pairdata": {
+        "reason": "The symbol is the one listed in this row",
+        "row": 34
+      },
+      "70:target-row-43@def:convolutionmeasures": {
+        "reason": "The symbol is the one listed in this row",
+        "row": 43
+      },
+      "70:target-row-46@def:reproduction": {
+        "reason": "The symbol is the one listed in this row",
+        "row": 46
+      },
+      "70:target-row-56@def:curve": {
+        "reason": "The symbol is the one listed in this row",
+        "row": 56
+      },
+      "70:target-row-63@def:normalization": {
+        "reason": "The symbol is the one listed in this row",
+        "row": 63
+      },
+      "70:target-row-66@def:localcoordinates": {
+        "reason": "The symbol is the one listed in this row",
+        "row": 66
+      },
+      "70:target-row-72@def:allocation": {
+        "reason": "The symbol is the one listed in this row",
+        "row": 72
+      },
+      "70:target-row-7@def:constants": {
+        "reason": "The symbol is the one listed in this row",
+        "row": 7
+      },
+      "70:w^2": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 0
+      },
+      "70:z^2": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 0
+      },
+      "70:z^n": {
+        "reason": "A power, exponential, derivative or tilt factor of listed quantities; nothing new",
+        "row": 0
+      }
+    },
+    "source": "cf18bab54662d13dafe4e7b3c2049e846e0900fa50bde0694b8469a64789c382"
+  },
+  "source": "cf18bab54662d13dafe4e7b3c2049e846e0900fa50bde0694b8469a64789c382",
+  "version": "1.0"
+}

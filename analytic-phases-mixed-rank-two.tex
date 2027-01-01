@@ -1,0 +1,2324 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,amsthm,microtype,longtable,array,booktabs,graphicx,xurl}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Power decay for analytic phases of mixed rank two},pdfauthor={Yitzchak Shmalo}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\numberwithin{equation}{section}
+\setlength{\emergencystretch}{2em}
+\raggedbottom
+
+\title{Power decay for analytic phases of mixed rank two}
+\author{Yitzchak Shmalo\thanks{Einstein Institute of Mathematics and the Rachel and Selim Benin School of Computer Science and Engineering, The Hebrew University of Jerusalem, Jerusalem, Israel. Work done while in research partnership with Axia (BRAG Research Partnership). Email: \texttt{yitzchak.shmalo@mail.huji.ac.il}}}
+\date{December 30, 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+We study oscillatory integrals with a real analytic phase $\Phi(z,w)$ against two probability measures on intervals that satisfy ball conditions with exponents $s$ and $t$. The phase has mixed rank two when $\partial_z\partial_w\Phi$ is a sum of two products of functions of one variable and not a single product. Let $a(v)=\min(3v,1+v)$. We prove power decay, uniformly over measurable multipliers of each variable, whenever $a(s)+a(t)>2$. If $\max(s,t)\ge\frac12$ the condition is $\max(s,t)+3\min(s,t)>1$, and we show that it is necessary: below and at this threshold there are fixed absolutely continuous measures for which the integral with phase $z^2w+zw^2$ and no multipliers has no power decay. The proof places affine images of the pieces of an analytic plane curve, singular points included, on one curved graph, and uses the sharp sixth moment estimate of Zhao and Zhao for measures on such a graph.
+\end{abstract}
+\noindent\textbf{Keywords.} Oscillatory integral; Frostman measure; Fourier restriction; analytic curve; Furstenberg set.
+
+\noindent\textbf{MSC 2020.} 42B20; 28A80; 42B10.
+
+\section{Introduction}\label{sec:intro}
+
+Let $\nu$ and $\mu$ be measures on two intervals with $\nu(B(z,r))\lesssim r^s$ and $\mu(B(w,r))\lesssim r^t$, and let $\Phi$ be a real analytic function of two variables. When does the oscillatory integral
+\[
+\iint d(z)\,b(w)\,e^{2\pi iu\Phi(z,w)}\,d\nu(z)\,d\mu(w)
+\]
+decay like a power of $u$, uniformly over measurable multipliers $|d|,|b|\le1$? For $\Phi(z,w)=zw$ it need not when $s+t\le1$, and it does when $s+t>1$, by the Cauchy--Schwarz inequality. If the mixed derivative $\partial_z\partial_w\Phi$ is not a single product $f(z)g(w)$, the phase has more curvature and one can expect decay for smaller $s$ and $t$. We consider mixed rank two, the first case beyond products, and determine the range of exponents when $\max(s,t)\ge\frac12$. The notation is collected in the \hyperref[app:notation]{table at the end}.
+
+\noindent\phantomsection\label{def:conventions}%
+Write $\mathbb R$ for the real numbers, $\mathbb Z$ for the
+integers and $\mathbb N$ for the positive integers. Put
+$e(u)=\exp(2\pi i u)$, where $\pi$ is the circle constant
+and $i$ is the imaginary unit, $i^2=-1$. Let $\log$ denote
+the natural logarithm. We use the Euclidean norm $|\cdot|$,
+the Euclidean scalar product $\cdot$ and the associated
+operator norm $\|\cdot\|$. In $\mathbb R^d$, where
+$d\in\mathbb N$, write $B(x,r)$ for the closed ball of
+center $x$ and radius $r$, and put $B_r=B(0,r)$.
+
+\noindent\phantomsection\label{def:constants}%
+The notation $A\lesssim B$ means $A\leq CB$ for a constant
+independent of the varying parameters. We write $A\asymp B$
+when both inequalities hold. The notation $O(B)$ has the
+corresponding absolute value meaning. Subscripts on these
+symbols or on a constant indicate allowed dependencies.
+Thus $C_G$ and $O_G$ allow dependence on $G$, and
+$C_{G,v}$ allows dependence on $G$ and $v$.
+Constants may change between occurrences.
+
+\noindent\phantomsection\label{def:balls}%
+For a finite positive Borel measure $\sigma$ on $\mathbb R^d$
+and $0<v\leq1$, define its ball constant by
+\[
+ c_v(\sigma)=
+ \sup_{\substack{x\in\mathbb R^d\\r>0}}
+ \frac{\sigma(B(x,r))}{r^v}.
+\]
+We say that $\sigma$ satisfies the ball bound of exponent $v$
+if $c_v(\sigma)<\infty$. A prescribed ball exponent is an
+exponent for which the bound holds. It need not be the
+largest such exponent. A subprobability is a positive
+measure of total mass at most one.
+
+\noindent\phantomsection\label{def:phase}%
+Let $I,J\subset\mathbb R$ be nondegenerate compact intervals.
+Let $\nu,\mu$ be Borel probabilities on $I,J$ with ball bounds
+of exponents $s,t$, respectively, where $0<s,t\leq1$.
+Write $z\in I$ and $w\in J$ for the two parameters.
+Let $\Phi(z,w)$ be a real-valued real analytic function on
+an open neighborhood of $I\times J$. Its mixed rank is
+\[
+ \dim_{\mathbb R}\operatorname{span}
+ \{\partial_z\partial_w\Phi(\cdot,w):w\in J\}.
+\]
+Here $\operatorname{span}$ denotes the real linear span
+and $\dim_{\mathbb R}$ its dimension. We consider the case
+in which this dimension is two.
+
+\noindent\phantomsection\label{def:integral}%
+For a real frequency $u$, define
+\[
+ \mathcal I_\Phi(u;\nu,\mu)=
+ \sup_{|d|,|b|\leq1}
+ \left|
+ \iint d(z)b(w)e(u\Phi(z,w))\,d\nu(z)d\mu(w)
+ \right|.
+\]
+The supremum is over separate measurable complex functions
+$d$ on $I$ and $b$ on $J$, each of modulus at most one.
+Both functions may depend on the frequency.
+
+\begin{theorem}\label{thm:unconditional}
+\leavevmode\phantomsection\label{par:av}Put $a(v)=\min(3v,1+v)$ for $0<v\leq1$. If $\Phi$ has mixed rank two and
+\begin{equation}\label{eq:range}
+ a(s)+a(t)>2,
+\end{equation}
+there is $\gamma>0$ such that
+\[
+ \mathcal I_\Phi(u;\nu,\mu)
+ \lesssim (1+|u|)^{-\gamma}.
+\]
+The exponent may depend on $\Phi,I,J,s,t$. The implicit
+constant may also depend on the two ball constants.
+\end{theorem}
+
+If $\max(s,t)\geq\frac12$, condition~\eqref{eq:range} says that $\max(s,t)+3\min(s,t)>1$, and if both exponents are at most $\frac12$ it says that $s+t>\frac23$. The proof uses the sharp sixth moment estimate of Zhao and Zhao~\cite{ZZ}. In the smaller range $s+t>1$ it is self-contained, with an elementary fourth moment in place of their theorem.
+
+The next theorem shows that the range cannot be enlarged when $\max(s,t)\ge\frac12$, even for multipliers equal to one. \leavevmode\phantomsection\label{par:ord}Write
+\[
+ s_+=\max(s,t),\qquad s_-=\min(s,t).
+\]
+
+\begin{theorem}\label{thm:obstruction}
+Let $0<s,t\leq1$ and suppose that
+\[
+ s_++3s_-\leq1
+ \qquad\text{or}\qquad
+ 2s_++s_-\leq1.
+\]
+There exist fixed absolutely continuous Borel probabilities
+$\nu,\mu$ on $[1,2]$ with ball bounds of exponents $s,t$,
+respectively, for which the polynomial
+\[
+ H(z,w)=z^2w+zw^2
+\]
+satisfies
+\[
+ \limsup_{R\to\infty}R^\gamma
+ \left|\iint e(RH(z,w))\,d\nu(z)d\mu(w)\right|
+ =\infty
+\]
+for every $\gamma>0$. The mixed rank of $H$ is two.
+\end{theorem}
+
+So for $s_+\geq\frac12$ there is power decay for all phases of mixed rank two and all measures with ball exponents $s,t$ if and only if $s_++3s_->1$. For smaller exponents the two theorems leave a small region open, described at the end of Section~\ref{sec:obstruction} and shown in Figure~\ref{f:region}. Section~\ref{sec:dependence} shows that the exponent $\gamma$ must be allowed to depend on the phase.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.5\linewidth]{fig_region.pdf}
+\caption{Exponents $(s,t)$. White: power decay for every phase of mixed rank two (Theorem~\ref{thm:unconditional}). Dark: no power decay for $H$ and suitable measures (Theorem~\ref{thm:obstruction}). Light: not decided. The dotted line is $s+t=1$.}\label{f:region}
+\end{figure}
+
+\subsection*{Method and related work}
+Rank two means that $\Phi(z,w)=U(z)\cdot V(w)$, up to functions of one variable, for two analytic plane curves $U$ and $V$. The integral is then a pairing between a measure on $U$ and the Fourier transform of a measure on $V$. High moments of both transforms control it by H\"older's inequality. Moments of Fourier transforms of measures on curved graphs satisfying ball conditions have been studied in connection with Furstenberg sets. For the parabola, Orponen, Puliatti and Py\"or\"al\"a~\cite{OPP} found the exponent $\min(3v,1+v)$. Demeter and O'Regan~\cite{DO} conjectured the sharp sixth moment bound, Orponen, Py\"or\"al\"a and Yi~\cite[Theorem~1.16]{OPY} proved a bound with the same power of the radius for a high moment that may depend on the curve, and Zhao and Zhao~\cite[Theorem~1.1]{ZZ} proved the conjecture. These results concern a fixed curve whose curvature does not vanish. For products of measures, Orponen, de Saxc\'e and Shmerkin~\cite{ODS} proved power decay for the phase $x_1x_2\cdots x_n$ and $n$ measures whose dimensions add up to more than one, and Li, Pham, Pham and Shen~\cite{LPPS} studied the dimension of images of product sets under analytic maps. The curves $U$ and $V$ can have cusps and inflection points, and close to them the affine normalization degenerates. The main step here is Lemma~\ref{lem:packing}: affine images of the pieces of an analytic curve at all small scales, outside shrinking neighbourhoods of the singular parameters, fit on one graph with second derivative between $\frac12$ and $2$. The normalization of each piece is chosen so that its third derivative vanishes at the midpoint, which makes the pieces flat enough to be joined into a $C^3$ function. So one moment estimate, for one graph, is enough.
+
+
+
+\noindent\phantomsection\label{def:fourier}%
+For a finite complex Borel measure $\lambda$ on the
+Euclidean plane $\mathbb R^2$ and $\xi\in\mathbb R^2$,
+we use the Fourier transform
+\[
+ \widehat\lambda(\xi)=
+ \int e(-x\cdot\xi)\,d\lambda(x).
+\]
+The same convention applies to integrable functions with
+respect to Lebesgue measure. We write $|\lambda|$ for the
+total variation measure, $\overline\lambda$ for the conjugate
+measure and $\lambda^{*m}$ for the $m$-fold convolution.
+For a measurable map $F$, the measure $F_\#\lambda$ is its
+image measure. The notation $\lambda|_E$ denotes restriction
+to a measurable set $E$.
+
+\noindent\phantomsection\label{def:graph}%
+For a function $G\in C^3(\mathbb R)$ satisfying
+\[
+ \frac12\leq G''\leq2
+\]
+on the whole real line, put
+\[
+ \Gamma_G=\{(x,G(x)):-1\leq x\leq1\}.
+\]
+Here $C^k$ denotes the class of functions with continuous
+derivatives through order $k$. In particular, $G'$ and
+$G''$ denote the first and second ordinary derivatives
+of $G$.
+
+We use the following consequence of the theorem of Zhao and Zhao.
+
+\begin{theorem}[\cite{ZZ}]\label{hyp:moment}
+For each fixed graph $\Gamma_G$ as above, each $0<v\leq1$
+and every $0<q<a(v)$ there is a constant $C$ such that, with $m=3$,
+\begin{equation}\label{eq:moment}
+ \int_{B_S}|\widehat\sigma(\xi)|^{2m}\,d\xi
+ \leq C S^{2-q},\qquad S\geq2,
+\end{equation}
+for every positive subprobability $\sigma$ supported on
+$\Gamma_G$ with $c_v(\sigma)\leq1$.
+\end{theorem}
+Indeed \cite[Theorem~1.1]{ZZ} gives the exponent $\max(2-3v,1-v)+\varepsilon=2-a(v)+\varepsilon$ for every $\varepsilon>0$, with a constant multiplied by $c_v(\sigma)^5\sigma(\mathbb R^2)\le1$. We write $m$ for the order because Section~\ref{sec:fourth} proves \eqref{eq:moment} with $m=2$ in a smaller range of $q$, and the later arguments do not depend on the order.
+
+
+\section{An elementary fourth moment}\label{sec:fourth}
+
+\begin{lemma}\label{lem:fourth}
+Let $\sigma$ be a positive subprobability on $\Gamma_G$
+with $c_v(\sigma)\leq1$, where $0<v\leq1$. Then
+\[
+ \int_{B_S}|\widehat\sigma(\xi)|^4\,d\xi
+ \lesssim_{G,v} S^{2-2v}\log(2S),
+ \qquad S\geq2.
+\]
+\end{lemma}
+
+\begin{proof}
+\noindent\phantomsection\label{def:projection}%
+Let $\tau$ be the image of $\sigma$ under projection onto the
+first coordinate, and put $P(x)=(x,G(x))$ for $x\in[-1,1]$.
+The map $P$ is Lipschitz on this interval. The part of its
+graph above any interval of length $2r$ is contained in a
+ball of radius $O_G(r)$. Consequently
+\[
+ \tau(B(x,r))\lesssim_G r^v.
+\]
+
+\noindent\phantomsection\label{def:energy}%
+For $0<r\leq1$, let $E(r)$ be the mass of approximate
+additive coincidences of four graph points, with parameters
+$x_1,x_2,x_3,x_4$. Thus
+\[
+ E(r)=\int
+ 1_{\{|P(x_1)+P(x_2)-P(x_3)-P(x_4)|\leq r\}}
+ \prod_{j=1}^4d\tau(x_j),
+\]
+where $1_A$ denotes the indicator of a set $A$.
+We first prove
+\begin{equation}\label{eq:smallball}
+ E(r)\lesssim_{G,v} r^{2v}\log(2/r).
+\end{equation}
+
+\noindent\phantomsection\label{def:sumparameter}%
+Fix $x_1,x_2$ and let $p=x_1+x_2$ be their sum.
+The first coordinate condition gives
+\[
+ |x_4-(p-x_3)|\leq r.
+\]
+Since $p-x_3\in[-3,3]$, boundedness of $G'$ on this
+larger interval shows that
+\[
+ |G(x_3)+G(p-x_3)-G(x_1)-G(x_2)|\leq C_G r.
+\]
+
+\noindent\phantomsection\label{def:convex}%
+Write $F_p(x)=G(x)+G(p-x)$ and $D=|x_1-x_2|$.
+The function $F_p$ is symmetric about $p/2$ and satisfies
+$1\leq F_p''\leq4$. For $h,k\geq0$, integration of the
+lower bound for the second derivative gives
+\[
+ |F_p(p/2+h)-F_p(p/2+k)|
+ \geq \tfrac12|h^2-k^2|.
+\]
+It follows that
+\[
+ \left||x_3-p/2|^2-D^2/4\right|\lesssim_G r.
+\]
+Equivalently,
+\[
+ |(x_3-x_1)(x_3-x_2)|\lesssim_G r.
+\]
+If $D\leq\sqrt r$, then $x_3$ belongs to an interval of
+length $O_G(\sqrt r)$. If $D>\sqrt r$, one of the two
+factors has modulus at least $D/2$. Hence $x_3$ lies in
+the union of two intervals of length $O_G(r/D)$ about
+$x_1,x_2$. Once $x_3$ is specified the admissible values
+of $x_4$ lie in an interval of length $2r$.
+
+\noindent\phantomsection\label{def:nearmass}%
+The mass of pairs with $D\leq\sqrt r$ is $O_G(r^{v/2})$.
+Their contribution to $E(r)$ is at most
+\[
+ C_{G,v}r^{v/2}r^{v/2}r^v=C_{G,v}r^{2v}.
+\]
+
+\noindent\phantomsection\label{def:separation}%
+For the separated pairs use ranges $d<D\leq2d$ with
+$d=2^j\sqrt r$ and integers $j\geq0$.
+The mass of the first two variables on such a range is
+$O_G(d^v)$. The remaining two variables have mass at most
+\[
+ C_{G,v}(r/d)^v r^v.
+\]
+Each range therefore contributes $O_{G,v}(r^{2v})$.
+There are $O(\log(2/r))$ nonempty ranges. This
+proves~\eqref{eq:smallball}.
+
+\noindent\phantomsection\label{def:gaussian}%
+Let $\rho=\sigma*\sigma$ be the convolution square.
+Write $X,Y\in\mathbb R^2$ for the two convolution variables.
+Fourier inversion for the Gaussian and Fubini's theorem give
+\begin{align*}
+ \int_{B_S}|\widehat\sigma(\xi)|^4\,d\xi
+ &\leq e^\pi\int_{\mathbb R^2}
+ e^{-\pi|\xi|^2/S^2}|\widehat\rho(\xi)|^2\,d\xi\\
+ &=e^\pi S^2\iint
+ e^{-\pi S^2|X-Y|^2}\,d\rho(X)d\rho(Y).
+\end{align*}
+The mass of $|X-Y|\leq S^{-1}$ is $E(S^{-1})$.
+On the annuli
+\[
+ 2^j/S<|X-Y|\leq2^{j+1}/S,\qquad j\geq0,
+\]
+the Gaussian is at most $\exp(-\pi4^j)$.
+For $2^{j+1}\leq S$ apply~\eqref{eq:smallball} at radius
+$2^{j+1}/S$. On the remaining annuli use the mass bound
+one. The exponential decay of the annular factors gives
+\[
+ \iint e^{-\pi S^2|X-Y|^2}\,d\rho(X)d\rho(Y)
+ \lesssim_{G,v}S^{-2v}\log(2S).
+\]
+This proves the lemma.
+\end{proof}
+
+\begin{corollary}\label{cor:fourth}
+For every $0<q<2v$, estimate~\eqref{eq:moment} holds with
+$m=2$ on each fixed graph $\Gamma_G$.
+\end{corollary}
+
+\begin{proof}
+Use $\log(2S)\lesssim_{v,q}S^{2v-q}$ in
+Lemma~\ref{lem:fourth}.
+\end{proof}
+
+\section{A pairing estimate from positive moments}
+\label{sec:pairing}
+
+We allow different moment orders on the two graphs.
+
+\begin{proposition}\label{prop:pairing}
+\leavevmode\phantomsection\label{def:pairdata}%
+Let $\Gamma_{G_1}$ and $\Gamma_{G_2}$ be fixed graphs.
+Suppose that~\eqref{eq:moment} holds on the first graph
+with parameters $(v_1,q_1,m_1)$ and on the second with
+parameters $(v_2,q_2,m_2)$, where $0<v_i\leq1$,
+$m_i\in\mathbb N$, $0<q_i\leq2$ and $q_1+q_2>2$.
+Let $\sigma_1,\sigma_2$ be positive subprobabilities on
+the respective graphs. For $i=1,2$ put
+\[
+ K_i=\max(1,c_{v_i}(\sigma_i))<\infty.
+\]
+\phantomsection\label{def:pairmatrix}%
+For an invertible real $2$ by $2$ matrix $T$ with inverse
+$T^{-1}$, put
+\[
+ L=1+\|T\|+\|T^{-1}\|,\qquad
+ \eta=\frac{q_1+q_2-2}{2m_1m_2}.
+\]
+\phantomsection\label{def:pairloss}%
+There are constants $C,A>0$, depending only on the fixed
+graph and moment data, with \hyperlink{not:pairloss}{$A$}
+the polynomial loss exponent, such that for every
+frequency $R\geq2$ and measurable $|d|,|b|\leq1$,
+\begin{equation}\label{eq:pair}
+ \left|\iint d(x)b(y)e(Rx\cdot Ty)
+ \,d\sigma_1(x)d\sigma_2(y)\right|
+ \leq C(K_1K_2L)^A R^{-\eta}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+\noindent\phantomsection\label{def:pairintegral}%
+Denote the integral in~\eqref{eq:pair} by $Q$.
+H\"older's inequality and the subprobability bound give
+\[
+ |Q|^{m_2}\leq
+ \int\left|\int b(y)e(Rx\cdot Ty)\,d\sigma_2(y)
+ \right|^{m_2}d\sigma_1(x).
+\]
+
+\noindent\phantomsection\label{def:phaseone}%
+Let $a(x)$ be the conjugate of the phase of the
+$m_2$-th power of the inner integral, with value zero
+where that integral vanishes. Thus $a$ is measurable,
+$|a|\leq1$, and multiplication by $a$ makes this power
+real and nonnegative.
+
+Expanding the power and using Fubini's theorem gives
+\[
+ |Q|^{m_2}\leq
+ \int\left|\int a(x)e(Rx\cdot TY)\,d\sigma_1(x)\right|
+ d\sigma_2^{*m_2}(Y).
+\]
+\phantomsection\label{def:productmeasure}%
+Here \hyperlink{not:productmeasure}{$\otimes$} denotes
+the product of measures. Indeed, the image of
+$(b\sigma_2)^{\otimes m_2}$ under addition has total
+variation bounded by $\sigma_2^{*m_2}$.
+
+\noindent\phantomsection\label{def:phasetwo}%
+Put
+\[
+ U_1(Y)=\int a(x)e(Rx\cdot TY)\,d\sigma_1(x).
+\]
+Apply H\"older's inequality with exponent $m_1$ to the
+last integral. Let $a_2(Y)$ be the conjugate of the phase
+of $U_1(Y)^{m_1}$, with value zero at its zeros.
+Then
+\[
+ |Q|^{m_1m_2}
+ \leq\int a_2(Y)U_1(Y)^{m_1}\,d\sigma_2^{*m_2}(Y).
+\]
+
+\noindent\phantomsection\label{def:convolutionmeasures}%
+Define the two complex measures
+\[
+ \alpha=(a\sigma_1)^{*m_1},
+ \qquad
+ \beta=a_2\,\sigma_2^{*m_2}.
+\]
+Expansion of the last power now gives
+\begin{equation}\label{eq:convolutionpair}
+ |Q|^{m_1m_2}\leq
+ \left|\iint e(RX\cdot TY)\,d\alpha(X)d\beta(Y)\right|.
+\end{equation}
+We have
+\[
+ |\alpha|\leq\sigma_1^{*m_1},\qquad
+ |\beta|\leq\sigma_2^{*m_2}.
+\]
+In particular both measures have total variation at most
+one, and their supports lie in fixed compact sets.
+
+\noindent\phantomsection\label{def:domination}%
+We use integrated Gaussian domination for complex measures.
+Suppose $|\lambda|\leq\rho$, where $\rho$ is a finite
+positive measure. For every $S\geq2$,
+\begin{align*}
+ \int_{B_S}|\widehat\lambda(\xi)|^2\,d\xi
+ &\leq e^\pi
+ \int e^{-\pi|\xi|^2/S^2}|\widehat\lambda(\xi)|^2\,d\xi\\
+ &\leq e^\pi
+ \int e^{-\pi|\xi|^2/S^2}|\widehat\rho(\xi)|^2\,d\xi.
+\end{align*}
+For the second inequality, Fourier inversion expresses
+the first Gaussian integral as the integral of the
+nonnegative kernel
+\[
+ S^2e^{-\pi S^2|X-Y|^2}
+\]
+against $d\lambda(X)d\overline{\lambda}(Y)$.
+Taking absolute values and using measure domination proves
+the assertion.
+
+Apply the assumed moment estimate to $\sigma_i/K_i$.
+Since
+\[
+ \widehat{\sigma_i^{*m_i}}=\widehat{\sigma_i}^{\,m_i},
+\]
+the Gaussian comparison and a sum over dyadic frequency
+annuli give
+\begin{align}
+ \int_{B_S}|\widehat\alpha|^2
+ &\lesssim K_1^{2m_1}S^{2-q_1},
+ \label{eq:alphaenergy}\\
+ \int_{B_S}|\widehat\beta|^2
+ &\lesssim K_2^{2m_2}S^{2-q_2}.
+ \label{eq:betaenergy}
+\end{align}
+The contribution from $2^jS<|\xi|\leq2^{j+1}S$
+is bounded by a constant times
+\[
+ e^{-\pi4^j}K_i^{2m_i}(2^{j+1}S)^{2-q_i}.
+\]
+These bounds are summable.
+
+\noindent\phantomsection\label{def:reproduction}%
+Choose a Schwartz function $\psi$ whose Fourier transform
+equals one on $B_1$ and vanishes outside $B_2$.
+Choose a fixed support radius $D\geq2$ large enough that
+both convolution supports lie in $B_{D-1}$. Put
+\[
+ S=DR(1+\|T\|),\qquad
+ \psi_S(X)=S^2\psi(SX),\qquad F=\psi_S*\alpha.
+\]
+For $Y$ in the support of $\beta$, we have $|RTY|\leq S$.
+Consequently
+\[
+ \widehat F(-RTY)=\widehat\alpha(-RTY).
+\]
+Replacing $d\alpha(X)$ in~\eqref{eq:convolutionpair}
+by $F(X)\,dX$ therefore preserves the integral exactly.
+
+\noindent\phantomsection\label{def:normtail}%
+Write $\|\cdot\|_2$ for the Lebesgue $L^2$ norm.
+Plancherel's theorem and~\eqref{eq:alphaenergy} give
+\[
+ \|F\|_2\lesssim K_1^{m_1}S^{1-q_1/2}.
+\]
+The Fourier support of $F$ lies in $B_{2S}$, so the
+energy estimate is used at radius $2S$.
+For every positive integer $N$ the Schwartz tail satisfies
+\[
+ \int_{\mathbb R^2\setminus B_D}|F(X)|\,dX
+ \lesssim_N S^{-N}.
+\]
+Indeed, the distance from the support of $\alpha$ to the
+complement of $B_D$ is at least one, and
+$|\alpha|(\mathbb R^2)\leq1$.
+
+\noindent\phantomsection\label{def:determinant}%
+Write $T^{\mathsf T}$ for the transpose of $T$ and
+$\det T$ for its determinant.
+On $B_D$ use Cauchy--Schwarz and the substitution
+$\xi=-RT^{\mathsf T}X$. Its image lies in $B_S$.
+The absolute Jacobian determinant is $R^2|\det T|$.
+It follows that
+\begin{align*}
+ |Q|^{m_1m_2}
+ &\leq \|F\|_2
+ \left(\int_{B_D}
+ |\widehat\beta(-RT^{\mathsf T}X)|^2\,dX\right)^{1/2}
+ +O_N(S^{-N})\\
+ &\lesssim
+ \frac{K_1^{m_1}K_2^{m_2}
+ S^{2-(q_1+q_2)/2}}{R|\det T|^{1/2}}
+ +O_N(S^{-N}).
+\end{align*}
+
+\noindent\phantomsection\label{def:matrixpower}%
+For later use put
+\[
+ \omega=2-\frac{q_1+q_2}{2}.
+\]
+The hypotheses give $0\leq\omega<1$.
+Substituting the value of $S$ gives the more precise bound
+\[
+ \begin{split}
+ |Q|^{m_1m_2}\lesssim{}&
+ K_1^{m_1}K_2^{m_2}
+ (1+\|T\|)^\omega|\det T|^{-1/2}\\
+ &{}\cdot R^{-(q_1+q_2-2)/2}
+ +O_N(S^{-N}).
+ \end{split}
+\]
+In dimension two,
+$|\det T|^{-1/2}\leq\|T^{-1}\|$.
+Take $N\geq2$ and then the $m_1m_2$-th root.
+This proves~\eqref{eq:pair}.
+\end{proof}
+
+\begin{remark}
+The Gaussian comparison is integrated over frequency.
+In general $|\lambda|\leq\rho$ does not imply
+$|\widehat\lambda|\leq|\widehat\rho|$ pointwise.
+For example, let $\rho$ be the image of normalized
+Lebesgue measure on $[-1,1]$ under $x\mapsto(x,x^2)$
+and multiply it by $e(x)$ to obtain $\lambda$.
+At frequency $(1,0)$ the Fourier transforms of $\rho$
+and $\lambda$ are zero and one, respectively.
+\end{remark}
+
+\section{Analytic plane curves}\label{sec:curves}
+
+\begin{lemma}\label{lem:representation}
+There are analytic maps $U:I\to\mathbb R^2$ and
+$V:J\to\mathbb R^2$ and real-valued analytic functions
+$A_0,B_0$ on the respective intervals such that
+\begin{equation}\label{eq:representation}
+ \Phi(z,w)=U(z)\cdot V(w)+A_0(z)+B_0(w).
+\end{equation}
+The two analytic functions
+$\det(U',U'')$ and $\det(V',V'')$ are not identically zero.
+All these functions extend analytically to neighborhoods
+of their compact parameter intervals.
+\end{lemma}
+
+\begin{proof}
+\noindent\phantomsection\label{def:lifts}%
+Put $K(z,w)=\partial_z\partial_w\Phi(z,w)$.
+Choose $w_1,w_2\in J$ such that the functions
+$f_i(z)=K(z,w_i)$ are linearly independent.
+There exist $z_1,z_2\in I$ for which the evaluation matrix
+\[
+ M=(f_i(z_j))_{j,i=1}^2
+\]
+is invertible. Otherwise all the vectors $(f_1(z),f_2(z))$
+would lie on a common line through the origin, contrary
+to independence.
+
+\noindent\phantomsection\label{def:coefficients}%
+Define the analytic coefficient functions
+\hyperlink{not:coefficients}{$g_i$}, $i=1,2$, by
+\[
+ \binom{g_1(w)}{g_2(w)}
+ =M^{-1}\binom{K(z_1,w)}{K(z_2,w)}.
+\]
+The rank assumption gives
+\[
+ K(z,w)=f_1(z)g_1(w)+f_2(z)g_2(w).
+\]
+At $w_1,w_2$ the coefficient vectors are the two
+coordinate vectors. Thus $g_1,g_2$ are independent.
+
+\noindent\phantomsection\label{def:primitives}%
+Take analytic plane curves $U,V$ with
+$U'=(f_1,f_2)$ and $V'=(g_1,g_2)$.
+The difference $\Phi-U\cdot V$ has zero mixed derivative.
+Integration on rectangles gives the separate functions
+$A_0,B_0$ in~\eqref{eq:representation}.
+The constructions use the analytic extensions of the
+original mixed derivative and hence extend to neighborhoods
+of the compact intervals.
+
+\noindent\phantomsection
+\label{def:derivativecomponents}%
+For either curve write its derivative components as $f,g$
+and their parameter derivatives as $f',g'$.
+If $fg'-gf'$ vanished identically, then $g/f$ would be
+constant on an open interval on which $f$ is nonzero.
+Analytic continuation would give linear dependence on the
+whole interval. This contradicts independence.
+\end{proof}
+
+We next construct a fixed graph containing affine images
+of small pieces of one analytic curve. The control near
+zeros of its curvature determinant is important for the
+number of pieces required.
+
+\begin{lemma}\label{lem:packing}
+\leavevmode\phantomsection\label{def:curve}%
+Let $P_0$ be a nondegenerate compact interval and let
+$C:P_0\to\mathbb R^2$ be analytic on a neighborhood of $P_0$.
+Suppose the curvature determinant
+\[
+ W(p)=\det(C'(p),C''(p))
+\]
+is not identically zero. Let $B\geq1$ be an integer
+bounding the orders of all its zeros in $P_0$.
+
+There is a fixed function $G\in C^3(\mathbb R)$ with
+$1/2\leq G''\leq2$ having the following property.
+\phantomsection\label{def:dyadicscale}%
+For every sufficiently small dyadic scale
+\hyperlink{not:dyadicscale}{$\delta=2^{-j}$},
+$j\in\mathbb N$, remove the open $\delta$-neighborhoods
+of the zeros of $W$ in $P_0$. The remainder can be divided,
+up to endpoints and isolated points, into $O(\delta^{-5})$
+intervals $Q$.
+\phantomsection\label{def:pieceaffine}%
+On each interval there is an invertible affine map of
+the plane, with argument $\zeta\in\mathbb R^2$,
+\[
+ \mathcal A_Q(\zeta)=A_Q\zeta+c_Q
+\]
+with linear part $A_Q$ and translation $c_Q$, such that
+$\mathcal A_Q(C(Q))\subset\Gamma_G$.
+The matrices satisfy
+\[
+ \|A_Q\|\lesssim\delta^{-B-1},\qquad
+ \|A_Q^{-1}\|\lesssim\delta^{-5}.
+\]
+If $p_0$ is the midpoint of $Q$, then
+\[
+ |\det A_Q|=\frac{\delta^6}{|W(p_0)|}.
+\]
+The first coordinate $X$ of $\mathcal A_Q(C(p))$
+satisfies $X'(p)\geq\delta^2/2$ throughout $Q$.
+\end{lemma}
+
+\begin{proof}
+\noindent\phantomsection
+\label{def:subdivision}%
+Analyticity and compactness give finitely many zeros of $W$.
+Their finite orders give a constant $c>0$, independent of
+$\delta$, such that on the remaining set
+\[
+ |W(p)|\geq c\delta^B.
+\]
+If there are no zeros, we may take $B=1$.
+Set \phantomsection\label{def:subdivisionexponent}$K_0=5$ and divide each remaining interval into
+intervals of length at most $\delta^{K_0}$.
+This takes $O(\delta^{-5})$ intervals.
+We use their closures for derivative calculations and
+assign each shared endpoint to just one interval when
+restricting measures. Isolated points may be omitted.
+
+\noindent\phantomsection\label{def:normalization}%
+Fix a piece $Q$ with midpoint $p_0$, and put
+\[
+ v_0=C'(p_0),\qquad v_1=C''(p_0),\qquad
+ c_0=\frac{W'(p_0)}{3W(p_0)}.
+\]
+The vectors $v_0,v_1$ form a basis.
+Choose the linear map $A$ satisfying
+\[
+ Av_0=(1,0),\qquad Av_1=(c_0,1).
+\]
+Explicitly,
+\[
+ A=\begin{pmatrix}1&c_0\\0&1\end{pmatrix}
+       [\,v_0\ v_1\,]^{-1}.
+\]
+The brackets denote a matrix with the displayed columns.
+
+\noindent\phantomsection\label{def:logderivative}%
+To control the logarithmic derivative, factor
+\[
+ W(p)=H_0(p)\prod_j(p-p_j)^{b_j},
+\]
+where the $p_j$ are the zeros in $P_0$, the $b_j$ are
+their orders, and $H_0$ is analytic and nonvanishing on
+a neighborhood of $P_0$ after shrinking the neighborhood
+if necessary. On the retained set,
+\[
+ \left|\frac{W'}W\right|
+ \leq\left|\frac{H_0'}{H_0}\right|
+       +\sum_j\frac{b_j}{|p-p_j|}
+ \lesssim\delta^{-1}.
+\]
+The sum is empty if $W$ has no zeros.
+In particular $|c_0|\lesssim\delta^{-1}$.
+The entries of $[\,v_0\ v_1\,]$ are bounded and its
+determinant has modulus at least $c\delta^B$. Consequently
+\[
+ \|A\|\lesssim\delta^{-B-1}.
+\]
+The identity
+\[
+ A^{-1}=[\,v_0\ v_1\,]
+          \begin{pmatrix}1&-c_0\\0&1\end{pmatrix}
+\]
+also gives $\|A^{-1}\|\lesssim\delta^{-1}$.
+
+\noindent\phantomsection\label{def:localcoordinates}%
+Write
+\[
+ (x(p),y(p))=A(C(p)-C(p_0)).
+\]
+At the midpoint,
+\[
+ x'=1,\qquad x''=c_0,\qquad y'=0,\qquad y''=1.
+\]
+The second component of $A\zeta$ is
+$\det(v_0,\zeta)/W(p_0)$. Since
+$W'=\det(C',C''')$, we obtain
+\[
+ y'''(p_0)=\frac{W'(p_0)}{W(p_0)}=3c_0.
+\]
+
+We need derivative bounds in these coordinates which are
+independent of the orders of the zeros.
+
+\noindent\phantomsection\label{def:localfactor}%
+Near a zero $p_*$ put $r=p-p_*$. After a fixed invertible
+linear change of the original plane coordinates given by
+a matrix $P$, the derivative has the form
+\[
+ C'(p)=\big(r^a u_0(r),r^b v_2(r)\big),
+ \qquad 0\leq a<b,
+ \qquad u_0(0)v_2(0)\ne0,
+\]
+where $u_0,v_2$ are analytic.
+To obtain this form, choose the component of smaller
+vanishing order first. If the orders coincide, subtract a
+constant multiple of the first component from the second
+to cancel its leading coefficient. The resulting second
+component cannot vanish identically, because that would
+force $W$ to vanish identically.
+
+This preliminary change does not affect the normalized
+coordinates. Indeed, under the change by $P$,
+the basis matrix becomes $P[\,v_0\ v_1\,]$, and the
+normalization applied to $P(C(p)-C(p_0))$ cancels $P$.
+The quotient $W'/W$ is also unchanged.
+
+\noindent\phantomsection\label{def:basisfactor}%
+For a midpoint near $p_*$ put $r_0=p_0-p_*$ and
+$D_0=|r_0|$. For pieces sufficiently near $p_*$ we have
+$D_0\geq\delta$ and $|r|\asymp D_0$ on $Q$,
+since $|Q|\leq\delta^5$.
+The basis matrix factors as
+\[
+ [\,v_0\ v_1\,]
+ =
+ \begin{pmatrix}r_0^a&0\\0&r_0^b\end{pmatrix}
+ H_1(r_0)
+ \begin{pmatrix}1&0\\0&r_0^{-1}\end{pmatrix},
+\]
+where
+\[
+ H_1(r)=
+ \begin{pmatrix}
+ u_0(r)&a u_0(r)+r u_0'(r)\\
+ v_2(r)&b v_2(r)+r v_2'(r)
+ \end{pmatrix}.
+\]
+Its determinant at zero is
+$(b-a)u_0(0)v_2(0)\ne0$.
+Thus $H_1^{-1}$ is bounded in a fixed neighborhood of zero.
+
+For $1\leq j\leq4$ the two components of $C^{(j)}(p)$
+in these preliminary coordinates are bounded respectively
+by
+\[
+ O(D_0^{a+1-j}),\qquad O(D_0^{b+1-j}).
+\]
+This follows by differentiating the analytic factors.
+The bounds remain valid when a displayed power is negative,
+since bounded derivatives also satisfy those upper bounds
+on a sufficiently small neighborhood.
+Applying the inverse basis factorization gives
+\[
+ [\,v_0\ v_1\,]^{-1}C^{(j)}(p)
+ =
+ \binom{O(D_0^{1-j})}{O(D_0^{2-j})}.
+\]
+In these coordinates $W$ is $r^{a+b-1}$ times an analytic
+function nonzero at zero. Hence $c_0=O(D_0^{-1})$.
+The remaining triangular normalization yields
+\[
+ x^{(j)}(p)=O(D_0^{1-j}),\qquad
+ y^{(j)}(p)=O(D_0^{2-j}),\qquad 1\leq j\leq4.
+\]
+
+Choose disjoint fixed neighborhoods of the finitely many
+zeros, and smaller neighborhoods with closures in the
+chosen ones. For all sufficiently small $\delta$, pieces
+whose midpoints lie in the smaller neighborhoods are covered
+by the preceding argument. For the remaining pieces the
+determinant at the midpoint is bounded away from zero.
+\phantomsection\label{def:awaydistance}%
+For these remaining pieces set
+\hyperlink{not:awaydistance}{$D_0=1$}.
+Compactness gives the same derivative bounds with this
+convention. All constants can be chosen independently of
+$Q$ and $\delta$.
+
+\noindent\phantomsection\label{def:stationary}%
+Since $x'(p_0)=1$ and $|x''|\lesssim D_0^{-1}$, we have
+\[
+ |x'(p)-1|\lesssim\delta^5D_0^{-1}
+ \lesssim\delta^4.
+\]
+Thus $1/2\leq x'\leq2$ for sufficiently small $\delta$.
+\phantomsection
+\label{def:localgraph}%
+The second coordinate is a function $y=f(x)$ on this
+piece. Write $f',f'',f'''$ and $f^{(4)}$ for its first
+four derivatives in $x$. At the midpoint, where $x=0$,
+the chain rule gives
+\[
+ f'(0)=0,\qquad f''(0)=1,\qquad
+ f'''(0)=y'''(p_0)-3x''(p_0)=0.
+\]
+The last equality is the reason for the choice of $c_0$.
+
+For clarity, the successive chain rules are
+\begin{align*}
+ y'&=f'x',\\
+ y''&=f''(x')^2+f'x'',\\
+ y'''&=f'''(x')^3+3f''x'x''+f'x''',\\
+ y^{(4)}&=f^{(4)}(x')^4+6f'''(x')^2x''
+          +3f''(x'')^2\\
+ &\qquad{}+4f''x'x'''+f'x^{(4)}.
+\end{align*}
+The primes on $x,y$ denote parameter derivatives.
+Those on $f$ are derivatives in its argument.
+Using the preceding coordinate estimates and
+$x'\geq1/2$ gives successively
+\[
+ |f'|\lesssim D_0,\qquad |f''|\lesssim1,\qquad
+ |f'''|\lesssim D_0^{-1},\qquad
+ |f^{(4)}|\lesssim D_0^{-2}.
+\]
+Since $|x|\leq2\delta^5$ and $D_0\geq\delta$ in the
+neighborhoods of the zeros, Taylor's theorem at the
+midpoint gives
+\begin{equation}\label{eq:flat}
+ |f'''|\lesssim\delta^3,\qquad
+ |f''-1|\lesssim\delta^8.
+\end{equation}
+The same estimates hold on the pieces away from the zeros.
+
+\noindent\phantomsection\label{def:allocation}%
+Make the following construction simultaneously at all
+sufficiently small dyadic scales.
+For every piece allocate a horizontal interval with
+coordinate
+\[
+ X=\delta^2x+\kappa_Q
+\]
+and give it a collar on each side of length
+$\ell_\delta=\delta^7$.
+The number $\kappa_Q$ is the translation used in placing
+the interval.
+
+At a fixed scale the sum of the lengths of the $x$
+intervals is at most $2|P_0|$, where $|P_0|$ denotes
+the length of the parameter interval.
+After rescaling, the sum of the horizontal lengths is
+$O(\delta^2)$. There are $O(\delta^{-5})$ pieces, so
+the total length of the collars is also $O(\delta^2)$.
+The sum over dyadic scales is finite.
+Starting with a sufficiently small dyadic scale, place the
+intervals and their collars consecutively inside $(-1,1)$
+in decreasing order of scale. Their right endpoints have
+a single accumulation endpoint.
+
+\noindent\phantomsection\label{def:interpolation}%
+On each allocated interval prescribe a function $h$ by
+\[
+ h(X)=f''(x).
+\]
+Equation~\eqref{eq:flat} and the change of coordinate give
+\begin{equation}\label{eq:hcontrol}
+ |h-1|\lesssim\delta^8,\qquad
+ |h'|\lesssim\delta.
+\end{equation}
+Extend $h$ to either collar by cubic interpolation,
+matching the value and first derivative at the inner
+endpoint and matching $(1,0)$ at the outer endpoint.
+
+\noindent\phantomsection\label{def:collarcoordinate}%
+Orient the collar coordinate $r$ away from its inner
+endpoint, with $0\leq r\leq\ell_\delta$, and put
+$\theta=r/\ell_\delta$.
+\phantomsection\label{def:collardata}%
+Let $b_0$ be the initial value of $h$ and $b_1$ its
+initial derivative in this orientation. In particular,
+the orientation reverses the sign of the horizontal
+derivative on a left collar. Use the polynomial
+\[
+ \begin{split}
+ 1&+(b_0-1)(1-3\theta^2+2\theta^3)\\
+  &+\ell_\delta b_1(\theta-2\theta^2+\theta^3).
+ \end{split}
+\]
+Its distance from one is at most a constant times
+$|b_0-1|+\ell_\delta|b_1|$.
+Its derivative in absolute value is bounded by a constant
+times $|b_0-1|/\ell_\delta+|b_1|$.
+Since $\ell_\delta=\delta^7$, both estimates
+in~\eqref{eq:hcontrol} hold on the collars as well.
+
+Set $h=1$ at the accumulation endpoint and everywhere
+outside the placed intervals and collars.
+The values converge uniformly to one and the derivatives
+converge uniformly to zero along the scales.
+This gives continuity at the accumulation endpoint.
+The mean value theorem on the interval between that
+endpoint and a point to its left proves differentiability
+there with derivative zero.
+The function is constant to its right.
+Hence $h\in C^1(\mathbb R)$.
+Choosing the initial dyadic scale sufficiently small gives
+$1/2\leq h\leq2$ everywhere.
+
+\noindent\phantomsection\label{def:packedgraph}%
+Define the fixed graph function by
+\[
+ G(X)=\int_0^X\int_0^r h(q)\,dq\,dr.
+\]
+We have $G\in C^3(\mathbb R)$ and $G''=h$.
+On each allocated interval the second derivatives in $X$
+of $G(X)$ and $\delta^4f(x)$ are equal.
+There are therefore constants $a_Q,b_Q$ such that
+\[
+ G(X)=\delta^4 f(x)+a_QX+b_Q.
+\]
+Moreover
+\[
+ a_Q=G'(X)-\delta^2 f'(x)
+\]
+is bounded uniformly because $X\in[-1,1]$ and $f'$ is
+uniformly bounded.
+
+\noindent\phantomsection\label{def:affinemap}%
+The linear part of the affine map from $(x,y)$ to the
+graph is
+\[
+ P_Q=
+ \begin{pmatrix}
+ \delta^2&0\\
+ a_Q\delta^2&\delta^4
+ \end{pmatrix}.
+\]
+It has bounded norm, inverse norm $O(\delta^{-4})$
+and determinant $\delta^6$.
+The full linear part is $A_Q=P_QA$.
+The earlier bounds on $A,A^{-1}$ yield
+\[
+ \|A_Q\|\lesssim\delta^{-B-1},\qquad
+ \|A_Q^{-1}\|\lesssim\delta^{-5}.
+\]
+Also $\det A=1/W(p_0)$, proving the asserted formula
+for $|\det A_Q|$.
+The translations in the coordinate changes give $c_Q$.
+Finally
+\[
+ X'(p)=\delta^2x'(p)\geq\delta^2/2.
+\]
+All pieces at all the selected dyadic scales belong to the
+same graph $\Gamma_G$.
+\end{proof}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.9\linewidth]{fig_packing.pdf}
+\caption{Left: the curve $C(p)=(p^2,p^3)$ and its parts $\delta\le|p|\le2\delta$ for three dyadic values of $\delta$. Right: the second derivative of the graph of Lemma~\ref{lem:packing}, not to scale. Each piece occupies one interval, on which $G''$ is close to $1$, and the pieces of smaller scales accumulate at one point.}\label{f:packing}
+\end{figure}
+
+\begin{corollary}\label{cor:push}
+\leavevmode\phantomsection\label{def:push}%
+Let $\lambda$ be a probability on $P_0$ with a ball bound
+of exponent $0<v\leq1$.
+In Lemma~\ref{lem:packing}, the omitted set has
+$\lambda$-mass $O(\delta^v)$.
+On each retained piece the image measure
+\[
+ \lambda_Q=(\mathcal A_Q\circ C)_\#(\lambda|_Q)
+\]
+is a subprobability satisfying
+\[
+ c_v(\lambda_Q)\lesssim c_v(\lambda)\delta^{-2v}.
+\]
+\end{corollary}
+
+\begin{proof}
+The omitted neighborhoods are centered at finitely many
+points. Their total mass is bounded by the ball condition.
+Isolated points and endpoints have zero mass since $v>0$.
+
+The projection of a planar ball of radius $r$ onto the
+first coordinate has length at most $2r$.
+The derivative bound for $X$ implies that its preimage
+on $Q$ has diameter at most $4r\delta^{-2}$.
+The original ball bound proves the assertion.
+\end{proof}
+
+\section{Decay for the analytic phase}\label{sec:decay}
+
+\begin{proof}[Proof of Theorem~\ref{thm:unconditional}]
+Use Lemma~\ref{lem:representation} and absorb the factors
+$e(uA_0(z))$ and $e(uB_0(w))$ into the two multipliers.
+Apply Lemma~\ref{lem:packing} separately to $U$ and $V$,
+giving two fixed graphs. Choose one integer $B\geq1$
+bounding the zero orders of both curvature determinants.
+
+Choose
+\[
+ 0<q_1<a(s),\qquad 0<q_2<a(t),\qquad q_1+q_2>2,
+\]
+which is possible by~\eqref{eq:range}.
+Theorem~\ref{hyp:moment} supplies~\eqref{eq:moment} on the two fixed graphs with $m_1=m_2=3$.
+When $s+t>1$ one can instead choose $q_1<2s$ and $q_2<2t$ and use Corollary~\ref{cor:fourth}, with $m_1=m_2=2$.
+All these choices are independent of the frequency and
+the dyadic scale.
+
+\noindent\phantomsection\label{def:frequency}%
+Put $R=|u|\geq2$ and choose a sufficiently small dyadic
+$\delta$. The contribution from the omitted sets is
+$O(\delta^s+\delta^t)$ by Corollary~\ref{cor:push}.
+
+\noindent\phantomsection\label{def:transformedcoordinates}%
+On a pair of retained intervals, write the transformed
+plane coordinates $X,Y$ as
+\[
+ X=A_1U+c_1,\qquad Y=A_2V+c_2.
+\]
+\phantomsection\label{def:selectedmaps}%
+For $i=1,2$, let $A_i$ and $c_i$ denote the linear part
+and translation of the corresponding selected affine map.
+Substitution into $U\cdot V$ gives the bilinear term
+$X\cdot A_1^{-\mathsf T}A_2^{-1}Y$, two separate linear
+terms and a constant.
+\phantomsection\label{def:inversetranspose}%
+The notation $A_i^{-\mathsf T}$ denotes the transpose
+of the inverse of $A_i$. Absorb the separate terms into
+the multipliers and include the sign
+$\operatorname{sgn}(u)$ of the frequency in the matrix
+\[
+ T=\operatorname{sgn}(u)A_1^{-\mathsf T}A_2^{-1},
+ \qquad \operatorname{sgn}(u)=u/|u|\quad(u\ne0).
+\]
+Both $\|T\|$ and $\|T^{-1}\|$ are bounded by fixed powers
+of $\delta^{-1}$ times constants.
+
+The transformed coordinates are injective on their
+respective intervals by the first coordinate derivative
+bound. Their inverses on the images are continuous.
+Thus the original multipliers yield measurable multipliers
+of the same modulus bound on the graph pieces.
+The transformed measures are subprobabilities with ball
+constants bounded polynomially in $\delta^{-1}$.
+
+\noindent\phantomsection\label{def:balance}%
+Let $C_0\geq1$ denote an exponent bounding the total
+polynomial loss after summing the pairing estimates.
+There are $O(\delta^{-10})$ pairs of intervals.
+Proposition~\ref{prop:pairing} gives
+\begin{equation}\label{eq:balance}
+ \begin{split}
+ \mathcal I_\Phi(u;\nu,\mu)
+ &\lesssim\delta^s+\delta^t+\delta^{-C_0}R^{-\eta},\\
+ \eta&=\frac{q_1+q_2-2}{2m_1m_2}>0.
+ \end{split}
+\end{equation}
+
+\noindent\phantomsection\label{def:optimization}%
+Write $v_*=\min(s,t)$.
+Choose a dyadic scale $\delta\asymp R^{-\epsilon}$ with
+\[
+ \epsilon=\frac{\eta}{C_0+v_*}.
+\]
+For all sufficiently large $R$ this is an admissible scale.
+The terms in~\eqref{eq:balance} are bounded by a constant
+times $R^{-\gamma}$ with
+\[
+ \gamma=\frac{\eta v_*}{C_0+v_*}>0.
+\]
+Indeed $\epsilon v_*=\eta-C_0\epsilon$.
+Bounded frequencies are covered by $\mathcal I_\Phi\leq1$.
+This proves the theorem.
+\end{proof}
+
+\begin{proposition}\label{prop:quantitative}
+Suppose the moment orders in the preceding proof satisfy
+$m_1=m_2=m$. With $B$ as above, one may take
+\[
+ C_0=10+\frac{2(s+t)}m+\frac{B+4}{m^2}
+\]
+in~\eqref{eq:balance}.
+\end{proposition}
+
+\begin{proof}
+\noindent\phantomsection\label{def:quantitative}%
+Write $W_1,W_2$ for the curvature determinants of the two
+lifts and $p_1,p_2$ for the midpoints of the selected
+intervals.
+Lemma~\ref{lem:packing} gives
+\[
+ \|A_i^{-1}\|\lesssim\delta^{-5},\qquad
+ |\det A_i|=\frac{\delta^6}{|W_i(p_i)|}.
+\]
+It follows that
+\[
+ 1+\|T\|\lesssim\delta^{-10}
+\]
+and
+\[
+ |\det T|^{-1/2}
+ =\frac{\delta^6}{|W_1(p_1)W_2(p_2)|^{1/2}}
+ \lesssim\delta^{6-B}.
+\]
+In the precise bound preceding the final step of
+Proposition~\ref{prop:pairing}, the matrix factor satisfies
+\[
+ (1+\|T\|)^\omega|\det T|^{-1/2}
+ \lesssim\delta^{6-B-10\omega}
+ \lesssim\delta^{-B-4},
+\]
+since $0\leq\omega<1$ and $\delta\leq1$.
+
+Corollary~\ref{cor:push} gives
+$K_1\lesssim\delta^{-2s}$ and
+$K_2\lesssim\delta^{-2t}$, with constants allowed to
+depend on the original ball constants.
+Taking the $m^2$-th root of the pairing bound gives
+a loss at most
+\[
+ \delta^{-2(s+t)/m-(B+4)/m^2}
+\]
+on each pair. The Schwartz tail is bounded by the same
+estimate with the required frequency decay, since its
+order can be chosen arbitrarily large.
+The number of pairs contributes $\delta^{-10}$.
+This proves the stated sufficient value of $C_0$.
+\end{proof}
+
+\begin{remark}\label{rem:range}
+For $s\geq1/2$ one has $a(s)=1+s$.
+If $t\leq1/2$, condition~\eqref{eq:range} reads
+$s+3t>1$. If $t\geq1/2$, both inequalities hold
+automatically. This proves the equivalence throughout
+the indicated range.
+\end{remark}
+
+\begin{remark}\label{rem:sixth}
+Put $g=a(s)+a(t)-2>0$.
+Taking $q_1=a(s)-g/4$ and $q_2=a(t)-g/4$ gives
+$\eta=g/36$ in~\eqref{eq:balance}.
+Both $q_i$ are positive because $a(s),a(t)\leq2$ and
+hence $g\leq\min(a(s),a(t))$.
+This is the exponent before optimizing the scale of the
+removed neighborhoods. Proposition~\ref{prop:quantitative}
+and the scale choice above then give the sufficient
+final exponent
+\[
+ \gamma=
+ \frac{g\,\min(s,t)}
+ {36\left(10+2(s+t)/3+(B+4)/9+\min(s,t)\right)}.
+\]
+No optimality is asserted for this exponent.
+\end{remark}
+
+\section{An unweighted obstruction}\label{sec:obstruction}
+
+\begin{proof}[Proof of Theorem~\ref{thm:obstruction}]
+\noindent\phantomsection\label{def:polynomial}%
+Let $H(z,w)=z^2w+zw^2$ on $[1,2]^2$.
+Its mixed derivative is $2z+2w$, whose columns span the
+two-dimensional space generated by $1$ and $z$.
+Since $H$ is symmetric, we may assume throughout the proof
+that $s=s_+\geq t=s_-$.
+Interchanging the two measures restores the original order.
+
+We first give two constructions at a single frequency.
+Both give uniform ball bounds and a common lower bound
+for the unweighted integral. We then combine the
+single-frequency probabilities into fixed probabilities.
+
+\subsection*{The range $s+3t\leq1$}
+
+\noindent\phantomsection
+\label{def:boundaryexponent}%
+Suppose first that $s\geq1/4$ and $s+3t\leq1$.
+Put $t_0=(1-s)/3$. Then
+\[
+ 0<t\leq t_0\leq s<1.
+\]
+If $s<1/4$ and $t\leq s$, the inequality $2s+t\leq1$
+holds, so that case will be covered by the second
+construction.
+
+\noindent\phantomsection\label{def:grid}%
+For a sufficiently large odd prime $L$, define the
+integers
+\[
+ N=\lfloor L^{t_0/s}\rfloor,\qquad
+ M=NL,\qquad R=N^3L.
+\]
+Here $\lfloor x\rfloor$ denotes the greatest integer at
+most $x$. We have
+\[
+ R^s\leq L,\qquad L\asymp_s R^s,\qquad
+ N\asymp_s R^{t_0},\qquad N\leq L.
+\]
+Indeed $3t_0+s=1$, and
+$N\asymp_s L^{t_0/s}$ as $L$ increases.
+The last inequality uses $t_0\leq s$.
+
+\noindent\phantomsection\label{def:gridcenters}%
+Take the grid centers $z_k=k/M$ and $w_j=j/N$, where
+$M\leq k<2M$ and $N\leq j<2N$ are integers.
+Direct substitution gives
+\begin{equation}\label{eq:gridphase}
+ RH(z_k,w_j)=\frac{jk^2}{L}+j^2k.
+\end{equation}
+
+\noindent\phantomsection\label{def:bins}%
+Write $\{x\}=x-\lfloor x\rfloor$ for the fractional part
+and $\|x\|_{\mathbb R/\mathbb Z}=\min_{n\in\mathbb Z}|x-n|$
+for the distance to the nearest integer.
+Partition the $k$ indices into $24N$ classes by the index
+\[
+ h(k)=\left\lfloor24N\{k^2/L\}\right\rfloor.
+\]
+For $R^{-1}\leq r\leq1$, define the local collision count
+\[
+ \begin{split}
+ D_k(r)=\#\{k':\ &M\leq k'<2M,\ h(k')=h(k),\\
+                 &|k-k'|\leq Mr\},
+ \end{split}
+\]
+where $\#$ denotes cardinality. We claim that
+\begin{equation}\label{eq:collisions}
+ \sum_{k=M}^{2M-1}D_k(r)\lesssim M(1+rL).
+\end{equation}
+
+\noindent\phantomsection\label{def:difference}%
+For a positive integer difference $d\leq Mr$ with
+$L\nmid d$, a collision of $k$ and $k+d$ requires
+\[
+ \left\|\frac{2dk+d^2}{L}\right\|_{\mathbb R/\mathbb Z}
+ \leq\frac1{24N}.
+\]
+Because $L$ is an odd prime, $2d$ is invertible
+modulo $L$. The numerator consequently permutes the
+residues modulo $L$ over a complete period in $k$.
+There are at most
+\[
+ N\left(1+2\left\lfloor\frac{L}{24N}\right\rfloor\right)
+ \lesssim L
+\]
+admissible indices for this difference. We used $N\leq L$
+in the last bound.
+The positive differences divisible by $L$ contribute
+at most $M\lfloor Mr/L\rfloor$ altogether.
+Including the diagonal and both signs of the differences
+gives
+\[
+ \sum_k D_k(r)\lesssim M+MrL+M^2r/L.
+\]
+Since $M/L=N\leq L$, this proves~\eqref{eq:collisions}.
+
+\noindent
+For every dyadic radius $r=2^{-j}$ in $[R^{-1},1]$,
+discard the indices satisfying
+\[
+ D_k(r)>A Lr^s,
+\]
+where \phantomsection\label{def:retained}$A$ is a positive constant to be chosen.
+By~\eqref{eq:collisions}, the total number discarded is
+at most
+\[
+ \frac{CM}{A}
+ \sum_{\substack{j\geq0\\2^{-j}\geq R^{-1}}}
+ \left(L^{-1}2^{js}+2^{-j(1-s)}\right)
+ \lesssim_s\frac{M}{A}.
+\]
+The first geometric sum is bounded using $R^s\leq L$.
+The second is bounded because $s<1$.
+Choose $A$ sufficiently large depending only on $s$.
+At least $M/2$ indices remain. By the pigeonhole
+principle, one class of index \phantomsection\label{def:retainedclass}$h$ contains a set
+$\mathcal K$ of at least $L/48$ retained indices.
+
+The equal-weight probability on the centers $k/M$ with
+$k\in\mathcal K$ satisfies a uniform ball bound of
+exponent $s$ for $r\geq R^{-1}$.
+For $R^{-1}\leq r\leq1/4$, take a center in the ball
+if it is nonempty. The other centers in it have distance
+at most $2r$ from this center.
+Choose a dyadic radius between $2r$ and $4r$.
+The defining bound for the retained index gives at most
+$AL(4r)^s$ centers. Divide by
+$|\mathcal K|\geq L/48$.
+For larger radii use the total mass bound.
+
+\noindent\phantomsection\label{def:secondgrid}%
+Among the $N$ indices $N\leq j<2N$, choose a set
+$\mathcal J$ of at least $N/12$ for which the numbers
+$\{jh/(24N)\}$ lie in one of the twelve equal half-open
+subintervals of $[0,1)$.
+The equal-weight probability on the corresponding centers
+$j/N$ has mass at most $C(r+N^{-1})$ in every ball of
+radius $r$. For $R^{-1}\leq r\leq1$, this is at most
+$C_s r^{t_0}$, since $N\asymp_s R^{t_0}$ and $t_0\leq1$.
+
+\noindent\phantomsection\label{def:gridremainder}%
+For $k\in\mathcal K$ define the remainder $\theta_k$ by
+\[
+ \{k^2/L\}=\frac{h}{24N}+\theta_k,\qquad
+ 0\leq\theta_k<\frac1{24N}.
+\]
+By~\eqref{eq:gridphase}, all the numbers $RH(z_k,w_j)$
+for the selected pairs, taken modulo one, lie on a
+circular arc of length at most $1/6$.
+The first part $jh/(24N)$ varies in an arc of length
+$1/12$, and $0\leq j\theta_k<1/12$.
+
+\subsection*{The range $2s+t\leq1$}
+
+\noindent\phantomsection\label{def:dyadicgrid}%
+Suppose $s\geq t>0$ and $2s+t\leq1$.
+For a positive integer $k$ define a dyadic frequency and
+two grid denominators by
+\[
+ R=2^k,\qquad
+ M=2^{\lfloor ks\rfloor},\qquad
+ N=2^{\lfloor kt\rfloor}.
+\]
+Then $N$ divides $M$ and
+\[
+ 2\lfloor ks\rfloor+\lfloor kt\rfloor\leq k.
+\]
+It follows that $M^2N$ divides $R$.
+Since $N$ divides $M$, the integer $MN^2$ divides
+$M^2N$ and hence also divides $R$.
+
+\noindent\phantomsection\label{def:dyadiccenters}%
+Use all the centers $z_i=i/M$, $w_j=j/N$ in $[1,2)$,
+with integer indices $M\leq i<2M$ and $N\leq j<2N$.
+At these centers
+\[
+ RH(z_i,w_j)=
+ \frac{R}{M^2N}i^2j+\frac{R}{MN^2}ij^2
+ \in\mathbb Z.
+\]
+Thus every center pair has the same phase modulo one.
+
+\noindent\phantomsection\label{def:marginaldenominator}%
+For either marginal let $D$ be its grid denominator,
+$M$ for exponent $v=s$ and $N$ for exponent $v=t$.
+Then
+\[
+ \tfrac12R^v\leq D\leq R^v.
+\]
+The equal-weight probability on that grid has mass
+$O(r+D^{-1})$ in a ball of radius $r$.
+For $R^{-1}\leq r\leq1$ this is $O(r^v)$.
+The bound for larger balls follows from total mass one.
+
+In particular, at $s=t=1/3$ we may take
+$R=2^{3k}$ and $M=N=2^k$, in which case both integer
+coefficients in the grid identity equal one.
+
+\subsection*{Thickening the grids}
+
+\noindent\phantomsection\label{def:thickening}%
+For either construction put $\ell_R=(1000R)^{-1}$.
+Replace each selected center by the uniform probability
+on its right-hand interval of length $\ell_R$, keeping
+the equal weights. Denote the resulting probabilities
+by $\nu_R,\mu_R$.
+All these intervals lie in $[1,2]$, since $R\geq M,N$.
+The intervals in either family are disjoint apart from
+possible endpoints.
+
+At radii $r\geq R^{-1}$ the center estimates apply with
+the radius enlarged by $\ell_R$.
+For smaller radii, the first construction has densities
+bounded respectively by
+\[
+ C_sR/L\lesssim_s R^{1-s},\qquad
+ C_sR/N\lesssim_s R^{1-t_0}.
+\]
+For the second construction the density in a marginal
+of exponent $v$ is at most
+\[
+ 1000R/D\leq2000R^{1-v}.
+\]
+For $0<r<R^{-1}$ and $0<v\leq1$,
+$rR^{1-v}\leq r^v$.
+Since $t\leq t_0$ in the first construction, these
+observations prove the uniform bounds
+\begin{equation}\label{eq:uniformballs}
+ c_s(\nu_R)+c_t(\mu_R)\lesssim_{s,t}1.
+\end{equation}
+\phantomsection
+\label{def:ballcomparison}%
+When passing from a ball bound of exponent $t_0$ to one
+of exponent $t$, use $r^{t_0}\leq r^t$ for $0<r\leq1$
+and the total mass bound for $r>1$.
+
+\noindent\phantomsection\label{def:partials}%
+Write $H_z,H_w$ for the first partial derivatives and
+$H_{zz},H_{ww}$ for the corresponding second partial
+derivatives. On $[1,2]^2$ we have
+\[
+ 3\leq H_z=2zw+w^2\leq12,\qquad
+ 3\leq H_w=z^2+2zw\leq12.
+\]
+The change in $RH$ under thickening is nonnegative and
+at most $24/1000$.
+For the first construction all phases therefore remain
+in an arc of length at most $1/6+24/1000<1/3$ modulo one.
+For the second construction the arc has length at most
+$24/1000$.
+Projection onto the midpoint direction of the arc gives
+in both cases
+\begin{equation}\label{eq:mainterm}
+ \left|\iint e(RH(z,w))\,d\nu_R(z)d\mu_R(w)\right|
+ \geq\frac12.
+\end{equation}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=.85\linewidth]{fig_phases.pdf}
+\caption{Values of $RH(z,w)$ modulo one on the selected grid points. Left: the first construction with $L=199$, $N=5$, and the class $h$ and the arc with the most points. Right: the same number of points chosen at random in $[1,2]$. In the first case all phases lie in an arc of length $1/6$.}\label{f:phases}
+\end{figure}
+
+\subsection*{Fixed probabilities}
+
+\noindent\phantomsection\label{def:mixture}%
+Let $n\geq1$ index the selected frequencies and put
+$q_n=99\cdot100^{-n}$.
+These numbers sum to one.
+Choose the available frequencies successively so that
+\[
+ R_n\geq100^{3n}R_{n-1},\qquad R_0=1.
+\]
+This is possible because the frequencies from either
+construction are unbounded.
+Define
+\[
+ \nu=\sum_{n\geq1}q_n\nu_{R_n},\qquad
+ \mu=\sum_{n\geq1}q_n\mu_{R_n}.
+\]
+They are absolutely continuous probabilities.
+Equation~\eqref{eq:uniformballs} gives their required
+ball bounds.
+
+We estimate the contributions at frequency $R_n$ of
+all component pairs other than $(n,n)$.
+For fixed $w\in[1,2]$, the derivative of
+$z\mapsto H(z,w)$ is increasing and at least $3$,
+since $H_{zz}=2w>0$.
+For any interval $[a,b]\subset[1,2]$, integration by
+parts gives
+\begin{align*}
+ \left|\int_a^b e(R_nH(z,w))\,dz\right|
+ &\leq\frac1{2\pi R_n}
+ \left(\frac1{H_z(a,w)}+\frac1{H_z(b,w)}
+ \right.\\
+ &\qquad\left.
+ +\int_a^b\frac{H_{zz}(z,w)}{H_z(z,w)^2}\,dz\right)\\
+ &=\frac1{\pi R_nH_z(a,w)}
+ \leq\frac1{3\pi R_n}.
+\end{align*}
+The same argument in the $w$ variable uses $H_{ww}=2z>0$.
+\phantomsection\label{def:componentindex}%
+For a component index \hyperlink{not:componentindex}{$i\geq1$},
+divide by the interval length $\ell_{R_i}$ and average
+over the intervals of that component. We obtain
+\[
+ \sup_{w\in[1,2]}
+ \left|\int e(R_nH(z,w))\,d\nu_{R_i}(z)\right|
+ \leq\frac{1000R_i}{3\pi R_n},
+\]
+and
+\[
+ \sup_{z\in[1,2]}
+ \left|\int e(R_nH(z,w))\,d\mu_{R_i}(w)\right|
+ \leq\frac{1000R_i}{3\pi R_n}.
+\]
+
+The sum of the absolute contributions of pairs with at
+least one index less than $n$ is at most
+\[
+ \frac{2000R_{n-1}}{3\pi R_n}
+ \leq\frac{2000}{3\pi}100^{-3n}
+ <\frac{q_n^2}{8}.
+\]
+For $n=1$ there are no such pairs.
+The last strict inequality follows from
+$q_n^2=99^2\,100^{-2n}$.
+
+The indices greater than $n$ have total weight $q_n/99$.
+Among pairs with both indices at least $n$, the total
+weight outside $(n,n)$ is
+\[
+ q_n^2\left(\frac2{99}+\frac1{99^2}\right)
+ <\frac{q_n^2}{8}.
+\]
+Combining these two estimates with~\eqref{eq:mainterm}
+and the triangle inequality gives
+\[
+ \left|\iint e(R_nH(z,w))\,d\nu(z)d\mu(w)\right|
+ \geq\frac{q_n^2}{4}.
+\]
+Finally $R_n\geq100^{3n(n+1)/2}$.
+Thus $R_n^\gamma q_n^2\to\infty$ for every $\gamma>0$.
+This proves the theorem.
+\end{proof}
+
+\begin{remark}
+The two constructions give different subsets of the
+complementary region. For instance,
+$s=3/8$, $t=1/4$ satisfies $2s+t=1$ and $s+3t>1$.
+The second construction applies at this pair.
+For $s=t=1/3$ it shows failure at equality in
+$a(s)+a(t)=2$.
+The pairs left undecided by the two theorems are exactly
+\[
+ \frac13<s_+<\frac12,\qquad
+ \max\left\{1-2s_+,\frac{1-s_+}{3}\right\}
+ <s_-\leq\frac23-s_+.
+\]
+Indeed, outside both obstruction ranges the two lower
+inequalities are strict. Failure of~\eqref{eq:range} then
+requires $s_+<1/2$ and $s_++s_-\leq2/3$, while
+$s_-\leq s_+$ forces $s_+>1/3$.
+The two lower boundaries meet at $(2/5,1/5)$.
+For example, $(2/5,1/4)$ remains undecided.
+\end{remark}
+
+\section{Dependence on the phase}\label{sec:dependence}
+
+The preceding upper bounds allow the exponent to depend
+on the analytic phase. Even for fixed exponents of the
+measures this dependence cannot in general be removed.
+
+\begin{proposition}\label{prop:dependence}
+For each $0<s,t\leq1$ and integer $n\geq2$, there are a
+polynomial $\Phi_n$ of mixed rank two and probabilities
+with ball bounds of exponents $s,t$ for which
+\[
+ \mathcal I_{\Phi_n}(R;\nu,\mu)
+ \geq\tfrac12(12R)^{-s/n},\qquad R\geq1.
+\]
+Consequently no positive decay exponent for the weighted
+supremum is valid uniformly over all analytic phases of
+mixed rank two, even if the implicit constant is allowed
+to depend on the phase.
+\end{proposition}
+
+\begin{proof}
+\noindent\phantomsection\label{def:degenerate}%
+For the integer parameter $n\geq2$, take on $[0,1]^2$
+the phase and probabilities
+\[
+ \Phi_n(z,w)=z^nw+z^{n+1}w^2,\qquad
+ d\nu(z)=sz^{s-1}\,dz,\qquad d\mu(w)=dw.
+\]
+The mixed derivative is
+\[
+ nz^{n-1}+2(n+1)z^nw,
+\]
+which has rank two.
+Concavity of $x^s$ gives
+$(a+h)^s-a^s\leq h^s$ for $a,h\geq0$, proving the
+$s$-ball bound for $\nu$.
+Lebesgue probability on $[0,1]$ has the ball bound of
+exponent $t$.
+
+\noindent\phantomsection\label{def:degeneratemultipliers}%
+Choose the frequency-dependent multipliers
+\[
+ d_R(z)=1_{[0,(12R)^{-1/n}]}(z),\qquad b_R(w)=1.
+\]
+On their common support,
+\[
+ 0\leq R\Phi_n(z,w)\leq2Rz^n\leq1/6.
+\]
+The real part of the exponential is at least $1/2$.
+The $\nu$-mass of the selected interval is
+$(12R)^{-s/n}$. Integration gives the asserted lower
+bound.
+
+For any proposed common exponent $\gamma>0$, choose an
+integer $n>s/\gamma$ with $n\geq2$.
+Then $s/n<\gamma$. The frequency-dependent localization
+above contradicts a bound with exponent $\gamma$ for the
+weighted supremum $\mathcal I_{\Phi_n}(R;\nu,\mu)$ as
+$R$ tends to infinity, regardless of the fixed
+phase-dependent implicit constant.
+\end{proof}
+
+\section{Questions}\label{sec:questions}
+\begin{enumerate}
+\item Is there power decay in the region left open by Theorems~\ref{thm:unconditional} and~\ref{thm:obstruction}, for instance at $(s,t)=(\frac25,\frac14)$? The moment estimate \eqref{eq:moment} is sharp for each measure separately, so an improvement would have to use both measures at once. The constructions of Section~\ref{sec:obstruction} use grids in one or both variables.
+\item What is the range for phases of mixed rank $k\ge3$? The representation $\Phi=U\cdot V$ then has curves in $\mathbb R^k$. Lemma~\ref{lem:packing} would need a normalization that controls $k-1$ curvatures near their zeros, and the sharp moment estimates for ball conditions on nondegenerate space curves would replace \eqref{eq:moment}.
+\item By Proposition~\ref{prop:dependence} the exponent depends on the phase for the supremum over multipliers. Does it for multipliers equal to one? The lower bound there uses a multiplier supported near a zero of $\partial_z\Phi$.
+\end{enumerate}
+
+\section*{Acknowledgments}
+This work was done with AI agents, OpenAI Codex and Claude (Anthropic), connected to Math Brain~\cite{MathBrainRepo}, a research memory that Claude and Codex agents have built, and working inside the Brain framework~\cite{BrainFramework}; see also the Math Brain paper~\cite{MathBrainPaper} and the \href{https://yspennstate.github.io/math-brain/}{Math Brain research atlas}.
+
+\section*{Code and data availability}
+\begin{sloppypar}
+The source and PDF of this paper and the program that draws the figures are at \url{https://github.com/yspennstate/analytic-phases-mixed-rank-two}. Math Brain is described at \url{https://github.com/yspennstate/math-brain-public}. The proofs do not rely on computer calculation.
+\end{sloppypar}
+
+\section*{Funding}
+This work was supported by the European Research Council (ERC) under the European Union's Horizon Europe research and innovation program (grant agreement No.~101041711). It was also supported by Convex Nexus Capital, by the Israel Science Foundation (grant 4101/25), and by Axia through the BRAG Research Partnership. Computational resources were provided in part by Google Cloud through its education credits program (credit 530550103). The use of Claude in this work was supported by Anthropic through its AI for Science program.
+
+\section*{Declaration of competing interest}
+The author holds equity in Convex Nexus Capital and has a management role at Convex Nexus Capital.
+
+\section*{Declaration of generative AI and AI-assisted technologies}
+This paper is part of a broader research project on AI proving mathematical problems. The author chose the research direction, asked for the work and directed it. The work was divided into separate tasks. OpenAI Codex agents proposed the question, proved the decay for $s+t>1$, the reduction to a moment estimate on one graph (Lemma~\ref{lem:packing} and Proposition~\ref{prop:pairing}), Theorem~\ref{thm:obstruction} and Proposition~\ref{prop:dependence}, and wrote out the proofs; other Codex agents examined them. A Claude Opus 5.6 (Anthropic) agent checked all the proofs, derived Theorem~\ref{thm:unconditional} in its full range from the theorem of Zhao and Zhao, rewrote the introduction and wrote the program for the figures. A Claude Sonnet 5.5 (Anthropic) agent edited the rows and the links of the table of notation at the end of the paper.
+
+The full range of Theorem~\ref{thm:unconditional} depends on the preprint of Zhao and Zhao \cite{ZZ}. The program for the figures is in Python with NumPy; no computer calculation and no proof assistant is used in the proofs. The author takes full responsibility for the content of the paper.
+
+\begin{thebibliography}{99}
+\bibitem{DO} \raggedright C.~Demeter and W.~O'Regan, \emph{Incidence estimates for quasi-product sets and applications}, preprint, 2025. \url{https://arxiv.org/abs/2511.15899}
+\bibitem{LPPS} \raggedright J.~Li, M.-Q.~Pham, T.~Pham and C.-Y.~Shen, \emph{Explicit dimension expansion for analytic maps and spectral averaging for Jacobi operators with singular site laws}, preprint, 2026. \url{https://arxiv.org/abs/2611.41745}
+\bibitem{ODS} \raggedright T.~Orponen, N.~de Saxc\'e and P.~Shmerkin, \emph{On the Fourier decay of multiplicative convolutions}, preprint, 2023. \url{https://arxiv.org/abs/2309.03068}
+\bibitem{OPP} \raggedright T.~Orponen, C.~Puliatti and A.~Py\"or\"al\"a, \emph{On Fourier transforms of fractal measures on the parabola}, Trans. Amer. Math. Soc. \textbf{378} (2025), 7429--7450. \url{https://arxiv.org/abs/2401.17867}
+\bibitem{OPY} \raggedright T.~Orponen, A.~Py\"or\"al\"a and G.~Yi, \emph{Furstenberg set theorem for transversal families of functions}, preprint, 2025. \url{https://arxiv.org/abs/2508.19047}
+\bibitem{ZZ} \raggedright Yingyu Zhao and Yunhao Zhao, \emph{Sharp $L^6$ Fourier estimates for Frostman measures on planar curves}, preprint, 2026. \url{https://arxiv.org/abs/2612.20912}
+\bibitem{MathBrainRepo} \raggedright Y.~Shmalo, \emph{Math research brain}, public description of the method, 2026, commit \texttt{1c676c4}. \url{https://github.com/yspennstate/math-brain-public}
+\bibitem{MathBrainPaper} \raggedright Y.~Shmalo, \emph{Math Brain: shared, auditable memory for multi-agent mathematical research}, 2026. \url{https://doi.org/10.5281/zenodo.24156239}, \url{https://github.com/yspennstate/math-brain-shared-auditable-memory}, commit \texttt{c21d1a2}.
+\bibitem{BrainFramework} \raggedright Y.~Shmalo, \emph{Brain Framework}, public description of the method, 2026, commit \texttt{f9dc6db}. \url{https://github.com/yspennstate/brain-framework-public}
+\end{thebibliography}
+
+\section*{Table of notation}\label{sec:notation}\phantomsection\label{app:notation}
+\addcontentsline{toc}{section}{Table of notation}
+
+The section number links to the relevant section.
+The page number links separately to the definition.
+Symbols used in several arguments are listed with their
+local meanings.
+
+{\small
+\setlength{\LTpre}{6pt}
+\setlength{\LTpost}{6pt}
+\setlength{\tabcolsep}{0.024\textwidth}
+\renewcommand{\arraystretch}{1.4}
+\begin{longtable}{@{}
+>{\raggedright\arraybackslash}p{0.255\textwidth}
+>{\raggedright\arraybackslash}p{0.385\textwidth}
+>{\centering\arraybackslash}p{0.10\textwidth}
+>{\centering\arraybackslash}p{0.10\textwidth}
+@{}}
+\toprule
+Symbol & Meaning & Sec. & Page\\
+\midrule
+\endfirsthead
+\toprule
+Symbol & Meaning & Sec. & Page\\
+\midrule
+\endhead
+\bottomrule
+\endfoot
+
+$\mathbb R$, $\mathbb Z$, $\mathbb N$ &
+Real numbers, integers and positive integers &
+\mbox{\hyperref[sec:intro]{\ref*{sec:intro}}} &
+\mbox{\hyperref[def:conventions]{\pageref*{def:conventions}}}\\
+
+$e(u)$, $\pi$, $i$, $\log$ &
+Exponential $\exp(2\pi i u)$, circle constant, imaginary
+unit with $i^2=-1$, and natural logarithm &
+\mbox{\hyperref[sec:intro]{\ref*{sec:intro}}} &
+\mbox{\hyperref[def:conventions]{\pageref*{def:conventions}}}\\
+
+$|\cdot|$, $\cdot$, $\|\cdot\|$ &
+Euclidean norm, scalar product and operator norm &
+\mbox{\hyperref[sec:intro]{\ref*{sec:intro}}} &
+\mbox{\hyperref[def:conventions]{\pageref*{def:conventions}}}\\
+
+$d$, $\mathbb R^d$ &
+Ambient dimension and Euclidean space &
+\mbox{\hyperref[sec:intro]{\ref*{sec:intro}}} &
+\mbox{\hyperref[def:conventions]{\pageref*{def:conventions}}}\\
+
+$B(x,r)$, $B_r$ &
+Closed ball of radius $r$ with center $x$, and the ball
+centered at zero &
+\mbox{\hyperref[sec:intro]{\ref*{sec:intro}}} &
+\mbox{\hyperref[def:conventions]{\pageref*{def:conventions}}}\\
+
+$\lesssim$, $\asymp$, $O$ &
+Upper comparison, two-sided comparison and absolute
+value bound &
+\mbox{\hyperref[sec:intro]{\ref*{sec:intro}}} &
+\mbox{\hyperref[def:constants]{\pageref*{def:constants}}}\\
+
+$C$, $C_G$, $C_{G,v}$, $C_s$, $O_G$, $O_N$ &
+Constants and estimates with the indicated permitted
+dependencies &
+\mbox{\hyperref[sec:intro]{\ref*{sec:intro}}} &
+\mbox{\hyperref[def:constants]{\pageref*{def:constants}}}\\
+
+$\sigma$, $c_v(\sigma)$, $r^v$ &
+Positive measure, ball constant and prescribed ball
+power for $0<v\leq1$ &
+\mbox{\hyperref[sec:intro]{\ref*{sec:intro}}} &
+\mbox{\hyperref[def:balls]{\pageref*{def:balls}}}\\
+
+Subprobability &
+Positive measure of total mass at most one &
+\mbox{\hyperref[sec:intro]{\ref*{sec:intro}}} &
+\mbox{\hyperref[def:balls]{\pageref*{def:balls}}}\\
+
+$I$, $J$, $\nu$, $\mu$ &
+Compact parameter intervals and probabilities supported
+on them &
+\mbox{\hyperref[sec:intro]{\ref*{sec:intro}}} &
+\mbox{\hyperref[def:phase]{\pageref*{def:phase}}}\\
+
+$s$, $t$ &
+Prescribed ball exponents, which need not be maximal &
+\mbox{\hyperref[sec:intro]{\ref*{sec:intro}}} &
+\mbox{\hyperref[def:phase]{\pageref*{def:phase}}}\\
+
+$\Phi$, $z$, $w$ &
+Real-valued analytic phase and its two parameters &
+\mbox{\hyperref[sec:intro]{\ref*{sec:intro}}} &
+\mbox{\hyperref[def:phase]{\pageref*{def:phase}}}\\
+
+Mixed rank,
+$\dim_{\mathbb R}$, $\operatorname{span}$ &
+Dimension of the real linear span of the mixed
+derivative columns &
+\mbox{\hyperref[sec:intro]{\ref*{sec:intro}}} &
+\mbox{\hyperref[def:phase]{\pageref*{def:phase}}}\\
+
+$u$, $\mathcal I_\Phi$ &
+Real frequency and weighted integral supremum &
+\mbox{\hyperref[sec:intro]{\ref*{sec:intro}}} &
+\mbox{\hyperref[def:integral]{\pageref*{def:integral}}}\\
+
+$d$, $b$ &
+Separate measurable complex multipliers of modulus
+at most one &
+\mbox{\hyperref[sec:intro]{\ref*{sec:intro}}} &
+\mbox{\hyperref[def:integral]{\pageref*{def:integral}}}\\
+
+$\widehat\lambda$, $\xi$, $\mathbb R^2$ &
+Fourier transform of a complex measure, frequency
+variable and Euclidean plane &
+\mbox{\hyperref[sec:intro]{\ref*{sec:intro}}} &
+\mbox{\hyperref[def:fourier]{\pageref*{def:fourier}}}\\
+
+$|\lambda|$, $\overline\lambda$ &
+Total variation measure and conjugate measure &
+\mbox{\hyperref[sec:intro]{\ref*{sec:intro}}} &
+\mbox{\hyperref[def:fourier]{\pageref*{def:fourier}}}\\
+
+$\lambda^{*m}$, $F_\#\lambda$ &
+Convolution power and image measure under $F$ &
+\mbox{\hyperref[sec:intro]{\ref*{sec:intro}}} &
+\mbox{\hyperref[def:fourier]{\pageref*{def:fourier}}}\\
+
+$\lambda|_E$ &
+Restriction of a measure to a measurable set &
+\mbox{\hyperref[sec:intro]{\ref*{sec:intro}}} &
+\mbox{\hyperref[def:fourier]{\pageref*{def:fourier}}}\\
+
+$G$, $\Gamma_G$ &
+Globally defined graph function and its compact graph
+over $[-1,1]$ &
+\mbox{\hyperref[sec:intro]{\ref*{sec:intro}}} &
+\mbox{\hyperref[def:graph]{\pageref*{def:graph}}}\\
+
+$C^k$, $C^3$, $G'$, $G''$ &
+Continuous differentiability through order $k$ or
+three, and the first two ordinary derivatives &
+\mbox{\hyperref[sec:intro]{\ref*{sec:intro}}} &
+\mbox{\hyperref[def:graph]{\pageref*{def:graph}}}\\
+
+$\tau$, $P$ &
+Projected graph measure and graph parametrization &
+\mbox{\hyperref[sec:fourth]{\ref*{sec:fourth}}} &
+\mbox{\hyperref[def:projection]{\pageref*{def:projection}}}\\
+
+$E(r)$, $1_A$ &
+Mass of approximate additive coincidences and indicator
+of a set &
+\mbox{\hyperref[sec:fourth]{\ref*{sec:fourth}}} &
+\mbox{\hyperref[def:energy]{\pageref*{def:energy}}}\\
+
+$x_1$, $x_2$, $x_3$, $x_4$ &
+Four graph parameters in the coincidence integral &
+\mbox{\hyperref[sec:fourth]{\ref*{sec:fourth}}} &
+\mbox{\hyperref[def:energy]{\pageref*{def:energy}}}\\
+
+$p$ &
+Sum $x_1+x_2$ of the first two parameters &
+\mbox{\hyperref[sec:fourth]{\ref*{sec:fourth}}} &
+\mbox{\hyperref[def:sumparameter]{\pageref*{def:sumparameter}}}\\
+
+$F_p$, $D$ &
+Symmetric convex sum function and first-pair separation &
+\mbox{\hyperref[sec:fourth]{\ref*{sec:fourth}}} &
+\mbox{\hyperref[def:convex]{\pageref*{def:convex}}}\\
+
+$r^{v/2}$, $r^{2v}$ &
+Near-diagonal mass scale and coincidence mass scale
+before the logarithmic loss &
+\mbox{\hyperref[sec:fourth]{\ref*{sec:fourth}}} &
+\mbox{\hyperref[def:nearmass]{\pageref*{def:nearmass}}}\\
+
+$d$, $j$ &
+Separation scale and its nonnegative integer index &
+\mbox{\hyperref[sec:fourth]{\ref*{sec:fourth}}} &
+\mbox{\hyperref[def:separation]{\pageref*{def:separation}}}\\
+
+$\rho$, $X$, $Y$ &
+Convolution square of the graph measure and the two
+convolution variables &
+\mbox{\hyperref[sec:fourth]{\ref*{sec:fourth}}} &
+\mbox{\hyperref[def:gaussian]{\pageref*{def:gaussian}}}\\
+
+$S^{-1}$, $S^2$, $e^\pi$ &
+Spatial radius, planar Fourier scaling factor and
+Gaussian comparison constant &
+\mbox{\hyperref[sec:fourth]{\ref*{sec:fourth}}} &
+\mbox{\hyperref[def:gaussian]{\pageref*{def:gaussian}}}\\
+
+$e^{-\pi|\xi|^2/S^2}$,
+$e^{-\pi S^2|X-Y|^2}$ &
+Gaussian weights in frequency and physical space &
+\mbox{\hyperref[sec:fourth]{\ref*{sec:fourth}}} &
+\mbox{\hyperref[def:gaussian]{\pageref*{def:gaussian}}}\\
+
+$\Gamma_{G_1}$, $\Gamma_{G_2}$ &
+Two fixed graphs in the pairing estimate &
+\mbox{\hyperref[sec:pairing]{\ref*{sec:pairing}}} &
+\mbox{\hyperref[def:pairdata]{\pageref*{def:pairdata}}}\\
+
+$\sigma_1$, $\sigma_2$, $\sigma_i$ &
+Positive subprobabilities on the first and second graphs &
+\mbox{\hyperref[sec:pairing]{\ref*{sec:pairing}}} &
+\mbox{\hyperref[def:pairdata]{\pageref*{def:pairdata}}}\\
+
+$v_i$, $K_i$, $K_1$, $K_2$ &
+Ball exponents and enlarged ball constants for the two graph measures &
+\mbox{\hyperref[sec:pairing]{\ref*{sec:pairing}}} &
+\mbox{\hyperref[def:pairdata]{\pageref*{def:pairdata}}}\\
+
+$q_i$, $q_1$, $q_2$, $m_i$, $m_1$, $m_2$ &
+Radius improvements and half the even moment orders
+on the two graphs &
+\mbox{\hyperref[sec:pairing]{\ref*{sec:pairing}}} &
+\mbox{\hyperref[def:pairdata]{\pageref*{def:pairdata}}}\\
+
+$T$, $T^{-1}$, $L$, $\eta$ &
+Pairing matrix, inverse, matrix size bound and
+pairing decay exponent &
+\mbox{\hyperref[sec:pairing]{\ref*{sec:pairing}}} &
+\mbox{\hyperref[def:pairmatrix]{\pageref*{def:pairmatrix}}}\\
+
+$R$, $A$ &
+Positive frequency and
+\hypertarget{not:pairloss}{polynomial loss exponent}
+in the pairing estimate &
+\mbox{\hyperref[sec:pairing]{\ref*{sec:pairing}}} &
+\mbox{\hyperref[def:pairloss]{\pageref*{def:pairloss}}}\\
+
+$Q$ &
+Weighted pairing integral &
+\mbox{\hyperref[sec:pairing]{\ref*{sec:pairing}}} &
+\mbox{\hyperref[def:pairintegral]{\pageref*{def:pairintegral}}}\\
+
+$a(x)$ &
+First phase correction in the pairing argument &
+\mbox{\hyperref[sec:pairing]{\ref*{sec:pairing}}} &
+\mbox{\hyperref[def:phaseone]{\pageref*{def:phaseone}}}\\
+
+$\otimes$ &
+Product measure on the \hypertarget{not:productmeasure}{Cartesian product}
+of the underlying spaces &
+\mbox{\hyperref[sec:pairing]{\ref*{sec:pairing}}} &
+\mbox{\hyperref[def:productmeasure]{\pageref*{def:productmeasure}}}\\
+
+$U_1(Y)$, $a_2(Y)$ &
+Inner integral and phase correction for its power &
+\mbox{\hyperref[sec:pairing]{\ref*{sec:pairing}}} &
+\mbox{\hyperref[def:phasetwo]{\pageref*{def:phasetwo}}}\\
+
+$\alpha$, $\beta$ &
+Convolution of the first weighted measure and weighted
+second convolution measure &
+\mbox{\hyperref[sec:pairing]{\ref*{sec:pairing}}} &
+\mbox{\hyperref[def:convolutionmeasures]{\pageref*{def:convolutionmeasures}}}\\
+
+$\sigma_1^{*m_1}$, $\sigma_2^{*m_2}$ &
+Convolution powers of the two positive graph measures &
+\mbox{\hyperref[sec:pairing]{\ref*{sec:pairing}}} &
+\mbox{\hyperref[def:convolutionmeasures]{\pageref*{def:convolutionmeasures}}}\\
+
+$\lambda$, $\rho$ &
+Complex measure and positive dominating measure in
+Gaussian comparison &
+\mbox{\hyperref[sec:pairing]{\ref*{sec:pairing}}} &
+\mbox{\hyperref[def:domination]{\pageref*{def:domination}}}\\
+
+$\psi$, $\psi_S$, $F$ &
+Fourier cutoff kernel, its dilation and reproduced
+density &
+\mbox{\hyperref[sec:pairing]{\ref*{sec:pairing}}} &
+\mbox{\hyperref[def:reproduction]{\pageref*{def:reproduction}}}\\
+
+$D$, $B_D$, $S$ &
+Support radius, ball of that radius about the origin and reproduction frequency radius &
+\mbox{\hyperref[sec:pairing]{\ref*{sec:pairing}}} &
+\mbox{\hyperref[def:reproduction]{\pageref*{def:reproduction}}}\\
+
+$\|\cdot\|_2$, $N$ &
+Lebesgue square norm and arbitrary positive integer
+tail order &
+\mbox{\hyperref[sec:pairing]{\ref*{sec:pairing}}} &
+\mbox{\hyperref[def:normtail]{\pageref*{def:normtail}}}\\
+
+$T^{\mathsf T}$, $\det T$ &
+Transpose and determinant of the pairing matrix &
+\mbox{\hyperref[sec:pairing]{\ref*{sec:pairing}}} &
+\mbox{\hyperref[def:determinant]{\pageref*{def:determinant}}}\\
+
+$\omega$ &
+Power of the matrix size before taking the pairing
+root &
+\mbox{\hyperref[sec:pairing]{\ref*{sec:pairing}}} &
+\mbox{\hyperref[def:matrixpower]{\pageref*{def:matrixpower}}}\\
+
+$K$, $f_i$, $f_1$, $f_2$ &
+Mixed derivative and independent columns selected
+from it &
+\mbox{\hyperref[sec:curves]{\ref*{sec:curves}}} &
+\mbox{\hyperref[def:lifts]{\pageref*{def:lifts}}}\\
+
+$w_i$, $w_1$, $w_2$, $z_j$, $z_1$, $z_2$, $M$ &
+Column parameters, evaluation parameters and evaluation matrix &
+\mbox{\hyperref[sec:curves]{\ref*{sec:curves}}} &
+\mbox{\hyperref[def:lifts]{\pageref*{def:lifts}}}\\
+
+$g_i$, $g_1$, $g_2$ &
+\hypertarget{not:coefficients}{Analytic coefficient functions}
+of the selected columns &
+\mbox{\hyperref[sec:curves]{\ref*{sec:curves}}} &
+\mbox{\hyperref[def:coefficients]{\pageref*{def:coefficients}}}\\
+
+$U$, $V$, $U'$, $V'$, $A_0$, $B_0$ &
+Analytic plane lifts, their derivatives and separate terms of the phase &
+\mbox{\hyperref[sec:curves]{\ref*{sec:curves}}} &
+\mbox{\hyperref[def:primitives]{\pageref*{def:primitives}}}\\
+
+$f$, $g$, $f'$, $g'$ &
+Derivative components of either lift and their parameter
+derivatives in the representation proof &
+\mbox{\hyperref[sec:curves]{\ref*{sec:curves}}} &
+\mbox{\hyperref[def:derivativecomponents]{\pageref*{def:derivativecomponents}}}\\
+
+$P_0$, $p$, $C$, $W$ &
+Parameter interval, curve parameter, analytic curve
+and curvature determinant &
+\mbox{\hyperref[sec:curves]{\ref*{sec:curves}}} &
+\mbox{\hyperref[def:curve]{\pageref*{def:curve}}}\\
+
+$C'$, $C''$, $C^{(j)}$ &
+First, second and general parameter derivatives of the analytic curve &
+\mbox{\hyperref[sec:curves]{\ref*{sec:curves}}} &
+\mbox{\hyperref[def:curve]{\pageref*{def:curve}}}\\
+
+$B$ &
+Integer upper bound on the zero orders of the
+curvature determinant &
+\mbox{\hyperref[sec:curves]{\ref*{sec:curves}}} &
+\mbox{\hyperref[def:curve]{\pageref*{def:curve}}}\\
+
+$\delta$, $j$, $Q$ &
+\hypertarget{not:dyadicscale}{Dyadic removal radius}
+$\delta=2^{-j}$, positive integer scale index and
+retained interval &
+\mbox{\hyperref[sec:curves]{\ref*{sec:curves}}} &
+\mbox{\hyperref[def:dyadicscale]{\pageref*{def:dyadicscale}}}\\
+
+$\mathcal A_Q$, $\zeta$ &
+Affine map to the fixed graph and its plane argument &
+\mbox{\hyperref[sec:curves]{\ref*{sec:curves}}} &
+\mbox{\hyperref[def:pieceaffine]{\pageref*{def:pieceaffine}}}\\
+
+$c$ &
+Positive constant in the lower bound for the curvature
+determinant away from its zeros &
+\mbox{\hyperref[sec:curves]{\ref*{sec:curves}}} &
+\mbox{\hyperref[def:subdivision]{\pageref*{def:subdivision}}}\\
+
+$K_0$ &
+Subdivision exponent, chosen equal to five &
+\mbox{\hyperref[sec:curves]{\ref*{sec:curves}}} &
+\mbox{\hyperref[def:subdivisionexponent]{\pageref*{def:subdivisionexponent}}}\\
+
+$p_0$, $v_0$, $v_1$ &
+Midpoint and its first two curve derivative vectors &
+\mbox{\hyperref[sec:curves]{\ref*{sec:curves}}} &
+\mbox{\hyperref[def:normalization]{\pageref*{def:normalization}}}\\
+
+$c_0$, $W'$, $A$, $A^{-1}$ &
+Normalization coefficient, derivative of the curvature determinant, linear coordinate change and its inverse &
+\mbox{\hyperref[sec:curves]{\ref*{sec:curves}}} &
+\mbox{\hyperref[def:normalization]{\pageref*{def:normalization}}}\\
+
+$H_0$, $p_j$, $b_j$ &
+Nonvanishing factor, zeros of the curvature determinant
+and their orders &
+\mbox{\hyperref[sec:curves]{\ref*{sec:curves}}} &
+\mbox{\hyperref[def:logderivative]{\pageref*{def:logderivative}}}\\
+
+$x(p)$, $y(p)$ &
+Normalized curve coordinates before horizontal scaling &
+\mbox{\hyperref[sec:curves]{\ref*{sec:curves}}} &
+\mbox{\hyperref[def:localcoordinates]{\pageref*{def:localcoordinates}}}\\
+
+$x'$, $x''$, $x'''$, $y'$, $y''$, $y'''$ &
+First three parameter derivatives of the normalized coordinates &
+\mbox{\hyperref[sec:curves]{\ref*{sec:curves}}} &
+\mbox{\hyperref[def:localcoordinates]{\pageref*{def:localcoordinates}}}\\
+
+$p_*$, $r$, $a$, $b$ &
+A curvature determinant zero, local parameter and
+ordered derivative vanishing orders &
+\mbox{\hyperref[sec:curves]{\ref*{sec:curves}}} &
+\mbox{\hyperref[def:localfactor]{\pageref*{def:localfactor}}}\\
+
+$u_0$, $v_2$, $P$ &
+Analytic derivative factors and preliminary invertible
+coordinate change &
+\mbox{\hyperref[sec:curves]{\ref*{sec:curves}}} &
+\mbox{\hyperref[def:localfactor]{\pageref*{def:localfactor}}}\\
+
+$r_0$, $D_0$, $H_1$ &
+Midpoint offset from a nearby determinant zero,
+$D_0=|r_0|$ there, and bounded invertible basis factor &
+\mbox{\hyperref[sec:curves]{\ref*{sec:curves}}} &
+\mbox{\hyperref[def:basisfactor]{\pageref*{def:basisfactor}}}\\
+
+$D_0=1$ &
+\hypertarget{not:awaydistance}{Distance convention} for
+midpoints outside the smaller fixed neighborhoods of
+the determinant zeros &
+\mbox{\hyperref[sec:curves]{\ref*{sec:curves}}} &
+\mbox{\hyperref[def:awaydistance]{\pageref*{def:awaydistance}}}\\
+
+$f$, $f'$, $f''$, $f'''$, $f^{(4)}$ &
+Local graph function and its first four derivatives
+with respect to the horizontal coordinate &
+\mbox{\hyperref[sec:curves]{\ref*{sec:curves}}} &
+\mbox{\hyperref[def:localgraph]{\pageref*{def:localgraph}}}\\
+
+$X$, $X'$, $\kappa_Q$, $\ell_\delta$ &
+Rescaled horizontal coordinate, its parameter derivative, translation and collar length &
+\mbox{\hyperref[sec:curves]{\ref*{sec:curves}}} &
+\mbox{\hyperref[def:allocation]{\pageref*{def:allocation}}}\\
+
+$h$ &
+Prescribed second derivative of the fixed graph
+function &
+\mbox{\hyperref[sec:curves]{\ref*{sec:curves}}} &
+\mbox{\hyperref[def:interpolation]{\pageref*{def:interpolation}}}\\
+
+$b_0$, $b_1$ &
+Value and outward derivative at the inner endpoint
+of a collar &
+\mbox{\hyperref[sec:curves]{\ref*{sec:curves}}} &
+\mbox{\hyperref[def:collardata]{\pageref*{def:collardata}}}\\
+
+$r$, $\theta$ &
+Outward distance on a collar and its normalized
+coordinate &
+\mbox{\hyperref[sec:curves]{\ref*{sec:curves}}} &
+\mbox{\hyperref[def:collarcoordinate]{\pageref*{def:collarcoordinate}}}\\
+
+$a_Q$, $b_Q$ &
+Affine remainder coefficients on an allocated graph
+interval &
+\mbox{\hyperref[sec:curves]{\ref*{sec:curves}}} &
+\mbox{\hyperref[def:packedgraph]{\pageref*{def:packedgraph}}}\\
+
+$P_Q$, $A_Q$, $A_Q^{-1}$, $c_Q$ &
+Final triangular map, full linear part, its inverse and translation &
+\mbox{\hyperref[sec:curves]{\ref*{sec:curves}}} &
+\mbox{\hyperref[def:affinemap]{\pageref*{def:affinemap}}}\\
+
+$\lambda_Q$ &
+Image of the restricted parameter measure on one
+retained piece &
+\mbox{\hyperref[sec:curves]{\ref*{sec:curves}}} &
+\mbox{\hyperref[def:push]{\pageref*{def:push}}}\\
+
+$R$ &
+Absolute frequency $|u|$ in the decay proof &
+\mbox{\hyperref[sec:decay]{\ref*{sec:decay}}} &
+\mbox{\hyperref[def:frequency]{\pageref*{def:frequency}}}\\
+
+$X$, $Y$ &
+Transformed plane coordinates of the two lifts &
+\mbox{\hyperref[sec:decay]{\ref*{sec:decay}}} &
+\mbox{\hyperref[def:transformedcoordinates]{\pageref*{def:transformedcoordinates}}}\\
+
+$A_i$, $c_i$ &
+Linear parts and translations of the two selected
+affine maps &
+\mbox{\hyperref[sec:decay]{\ref*{sec:decay}}} &
+\mbox{\hyperref[def:selectedmaps]{\pageref*{def:selectedmaps}}}\\
+
+$A_i^{-\mathsf T}$, $A_1^{-\mathsf T}$, $A_2^{-1}$, $\operatorname{sgn}(u)$ &
+Inverse transpose, its first instance, inverse of the second linear map and frequency sign &
+\mbox{\hyperref[sec:decay]{\ref*{sec:decay}}} &
+\mbox{\hyperref[def:inversetranspose]{\pageref*{def:inversetranspose}}}\\
+
+$C_0$ &
+Total polynomial loss exponent in the scale bound &
+\mbox{\hyperref[sec:decay]{\ref*{sec:decay}}} &
+\mbox{\hyperref[def:balance]{\pageref*{def:balance}}}\\
+
+$v_*$, $\epsilon$, $\gamma$ &
+Smaller ball exponent, scale exponent and final
+decay exponent &
+\mbox{\hyperref[sec:decay]{\ref*{sec:decay}}} &
+\mbox{\hyperref[def:optimization]{\pageref*{def:optimization}}}\\
+
+$W_1$, $W_2$, $p_1$, $p_2$ &
+Curvature determinants and selected interval midpoints
+of the two lifts &
+\mbox{\hyperref[sec:decay]{\ref*{sec:decay}}} &
+\mbox{\hyperref[def:quantitative]{\pageref*{def:quantitative}}}\\
+
+$H$ &
+Cubic obstruction polynomial $z^2w+zw^2$ &
+\mbox{\hyperref[sec:obstruction]{\ref*{sec:obstruction}}} &
+\mbox{\hyperref[def:polynomial]{\pageref*{def:polynomial}}}\\
+
+$t_0$ &
+Boundary exponent $(1-s)/3$ for the second marginal
+in the first construction &
+\mbox{\hyperref[sec:obstruction]{\ref*{sec:obstruction}}} &
+\mbox{\hyperref[def:boundaryexponent]{\pageref*{def:boundaryexponent}}}\\
+
+$L$, $N$, $M$, $R$ &
+Odd prime, grid denominators and frequency in the
+first construction &
+\mbox{\hyperref[sec:obstruction]{\ref*{sec:obstruction}}} &
+\mbox{\hyperref[def:grid]{\pageref*{def:grid}}}\\
+
+$\lfloor x\rfloor$ &
+Greatest integer at most $x$ &
+\mbox{\hyperref[sec:obstruction]{\ref*{sec:obstruction}}} &
+\mbox{\hyperref[def:grid]{\pageref*{def:grid}}}\\
+
+$z_k$, $w_j$, $k$, $j$ &
+Grid centers and their integer indices in the first
+construction &
+\mbox{\hyperref[sec:obstruction]{\ref*{sec:obstruction}}} &
+\mbox{\hyperref[def:gridcenters]{\pageref*{def:gridcenters}}}\\
+
+$\{x\}$ &
+Fractional part of a real number &
+\mbox{\hyperref[sec:obstruction]{\ref*{sec:obstruction}}} &
+\mbox{\hyperref[def:bins]{\pageref*{def:bins}}}\\
+
+$\|x\|_{\mathbb R/\mathbb Z}$ &
+Distance to the nearest integer &
+\mbox{\hyperref[sec:obstruction]{\ref*{sec:obstruction}}} &
+\mbox{\hyperref[def:bins]{\pageref*{def:bins}}}\\
+
+$h(k)$, $D_k(r)$, $k'$, $\#$ &
+Class index, local collision count, comparison index and cardinality &
+\mbox{\hyperref[sec:obstruction]{\ref*{sec:obstruction}}} &
+\mbox{\hyperref[def:bins]{\pageref*{def:bins}}}\\
+
+$d$ &
+Positive difference between two first-grid indices &
+\mbox{\hyperref[sec:obstruction]{\ref*{sec:obstruction}}} &
+\mbox{\hyperref[def:difference]{\pageref*{def:difference}}}\\
+
+$A$, $h$, $\mathcal K$ &
+Discard threshold constant, selected class and retained
+first-grid indices &
+\mbox{\hyperref[sec:obstruction]{\ref*{sec:obstruction}}} &
+\mbox{\hyperref[def:retained]{\pageref*{def:retained}}},
+\mbox{\hyperref[def:retainedclass]{\pageref*{def:retainedclass}}}\\
+
+$\mathcal J$ &
+Selected second-grid indices in the first construction &
+\mbox{\hyperref[sec:obstruction]{\ref*{sec:obstruction}}} &
+\mbox{\hyperref[def:secondgrid]{\pageref*{def:secondgrid}}}\\
+
+$\theta_k$ &
+First-grid fractional remainder within the selected class &
+\mbox{\hyperref[sec:obstruction]{\ref*{sec:obstruction}}} &
+\mbox{\hyperref[def:gridremainder]{\pageref*{def:gridremainder}}}\\
+
+$k$, $R$, $M$, $N$ &
+Dyadic frequency index, frequency and two denominators
+in the second construction &
+\mbox{\hyperref[sec:obstruction]{\ref*{sec:obstruction}}} &
+\mbox{\hyperref[def:dyadicgrid]{\pageref*{def:dyadicgrid}}}\\
+
+$z_i$, $w_j$, $i$, $j$ &
+Dyadic grid centers and their integer indices &
+\mbox{\hyperref[sec:obstruction]{\ref*{sec:obstruction}}} &
+\mbox{\hyperref[def:dyadiccenters]{\pageref*{def:dyadiccenters}}}\\
+
+$D$ &
+Grid denominator of the selected marginal in the
+second construction &
+\mbox{\hyperref[sec:obstruction]{\ref*{sec:obstruction}}} &
+\mbox{\hyperref[def:marginaldenominator]{\pageref*{def:marginaldenominator}}}\\
+
+$\ell_R$, $\nu_R$, $\mu_R$ &
+Thickening length and the two single-frequency
+probabilities &
+\mbox{\hyperref[sec:obstruction]{\ref*{sec:obstruction}}} &
+\mbox{\hyperref[def:thickening]{\pageref*{def:thickening}}}\\
+
+$r^{t_0}$, $r^t$ &
+Boundary and prescribed ball powers for the second
+marginal when $0<r\leq1$ and $t\leq t_0$ &
+\mbox{\hyperref[sec:obstruction]{\ref*{sec:obstruction}}} &
+\mbox{\hyperref[def:ballcomparison]{\pageref*{def:ballcomparison}}}\\
+
+$H_z$, $H_w$ &
+First partial derivatives of the obstruction polynomial &
+\mbox{\hyperref[sec:obstruction]{\ref*{sec:obstruction}}} &
+\mbox{\hyperref[def:partials]{\pageref*{def:partials}}}\\
+
+$H_{zz}$, $H_{ww}$ &
+Second partial derivatives in the individual variables &
+\mbox{\hyperref[sec:obstruction]{\ref*{sec:obstruction}}} &
+\mbox{\hyperref[def:partials]{\pageref*{def:partials}}}\\
+
+$n$, $q_n$, $R_n$, $R_{n-1}$, $R_0$ &
+Index, mixture weight, selected frequency, preceding frequency and initial frequency one &
+\mbox{\hyperref[sec:obstruction]{\ref*{sec:obstruction}}} &
+\mbox{\hyperref[def:mixture]{\pageref*{def:mixture}}}\\
+
+$i$, $R_i$, $\ell_{R_i}$ &
+\hypertarget{not:componentindex}{Component index},
+its frequency and its interval length in the
+integration-by-parts estimate &
+\mbox{\hyperref[sec:obstruction]{\ref*{sec:obstruction}}} &
+\mbox{\hyperref[def:componentindex]{\pageref*{def:componentindex}}}\\
+
+$n$, $\Phi_n$, $\mathcal I_{\Phi_n}$ &
+Integer parameter, degenerate polynomial phase and its weighted integral supremum &
+\mbox{\hyperref[sec:dependence]{\ref*{sec:dependence}}} &
+\mbox{\hyperref[def:degenerate]{\pageref*{def:degenerate}}}\\
+
+$sz^{s-1}\,dz$, $dw$ &
+Probability measures used to demonstrate dependence
+on the phase &
+\mbox{\hyperref[sec:dependence]{\ref*{sec:dependence}}} &
+\mbox{\hyperref[def:degenerate]{\pageref*{def:degenerate}}}\\
+
+$d_R$, $b_R$ &
+Frequency-dependent multipliers selecting the
+degenerate region &
+\mbox{\hyperref[sec:dependence]{\ref*{sec:dependence}}} &
+\mbox{\hyperref[def:degeneratemultipliers]{\pageref*{def:degeneratemultipliers}}}\\
+
+
+$a(v)$ & Exponent $\min(3v,1+v)$ of the moment estimate & \mbox{\hyperref[sec:intro]{\ref*{sec:intro}}} & \mbox{\hyperref[par:av]{\pageref*{par:av}}}\\
+$s_+,s_-$ & Larger and smaller of $s$ and $t$ & \mbox{\hyperref[sec:intro]{\ref*{sec:intro}}} & \mbox{\hyperref[par:ord]{\pageref*{par:ord}}}\\
+$S,m,q$ & Radius, half the order of the moment, and gain in the power of the radius & \mbox{\hyperref[sec:intro]{\ref*{sec:intro}}} & \mbox{\hyperref[eq:moment]{\pageref*{eq:moment}}}\\
+\end{longtable}
+}
+
+
+\end{document}
